@@ -117,6 +117,29 @@ input[type="number"] { flex : 1; min-width : 0; font : inherit; color : inherit;
     <h2>About this version</h2>
     <p class="note">This is a first version. Most surfaces take a few seconds, but a diagram with many crossings can take minutes. The surface found does not always have the smallest genus. The page says when it is provably simplest in its class.</p>
   </section>
+<p class="site-credits"><button id="site-credits-open" type="button">Credits</button></p>
+<dialog id="site-credits" aria-labelledby="site-credits-title">
+  <h2 id="site-credits-title">Credits</h2>
+  <div id="site-credits-text"></div>
+  <form method="dialog"><button class="main">Close</button></form>
+</dialog>
+<script>
+// The text is in credits.html, which is edited by hand.
+{
+  const box = document.getElementById("site-credits"), text = document.getElementById("site-credits-text");
+  document.getElementById("site-credits-open").onclick = async () => {
+    try {
+      const r = await fetch("credits.html", { cache : "no-cache" });
+      if(!r.ok) throw Error(r.status);
+      text.innerHTML = await r.text();
+    } catch(e) { text.innerHTML = '<p>The credits did not load here. <a href="credits.html">Open them as a page</a>.</p>'; }
+    if(!box.open) box.showModal();
+    box.scrollTop = 0;
+  };
+  box.addEventListener("click", (e) => { if(e.target === box) box.close(); });   // a click outside the pop-up
+  box.addEventListener("keydown", (e) => e.stopPropagation());                   // keep keys from reaching the diagram editor
+}
+</script>
 </aside>
 <main>
   <nav>
