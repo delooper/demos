@@ -1,0 +1,6 @@
+/* Makes room for the shared bar above the full-screen app. */
+body{display:flex;flex-direction:column}
+.site-bar{flex:0 0 auto}
+.displayColumn{flex:1 1 auto;height:auto;min-height:0}
+.about > div{top:52px}
+#error-screen{box-sizing:border-box;padding-top:120px}  /* "Mobile not supported" would sit under the bar */

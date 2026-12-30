@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>WebGPU on Linux</title>
+<link rel="stylesheet" href="../assets/site.css">
+</head>
+<body class="site-page">
+<nav class="site-bar" aria-label="Demonstrations"><a href="../">Topology demonstrations</a><a href="../pentagrams/">Pentagrams</a><a href="../spheres/">Spheres</a><a href="../embeddings/">Embeddings</a><a href="../seifert/">Seifert surfaces</a></nav>
+<main>
+<h1>WebGPU on Linux</h1>
+<p>Linux needs the most care, because support depends on your graphics card. Find your card with this command:</p>
+<pre><code>lspci | grep -Ei "vga|3d|display"</code></pre>
+<section>
+<h2>Chrome</h2>
+<p>These should work without any changes:</p>
+<ul>
+<li><b>Intel:</b> Chrome 144 or later, with “Gen12” graphics or newer. That is roughly 11th-generation Core processors and later.</li>
+<li><b>NVIDIA:</b> Chrome 147 or later, with driver 535.183.01 or later, in a Wayland session. <code>nvidia-smi</code> prints the driver version, and <code>echo $XDG_SESSION_TYPE</code> prints <code>wayland</code> or <code>x11</code>.</li>
+</ul>
+<p>If yours is one of these and the <a href="./">test</a> fails:</p>
+<ol>
+<li>Update the browser, then restart it.</li>
+<li>Open <code>chrome://settings/system</code> and turn on “Use graphics acceleration when available”.</li>
+<li>Open <code>chrome://gpu</code> and find the WebGPU line. It should say “Hardware accelerated”. If it says “Software only”, update your graphics driver.</li>
+</ol>
+<p><b>AMD and other cards.</b> WebGPU is still experimental here. Quit Chrome completely, then start it with:</p>
+<pre><code>google-chrome --enable-unsafe-webgpu --ozone-platform=x11 --use-angle=vulkan --enable-features=Vulkan,VulkanFromANGLE</code></pre>
+<p>This turns off a safety check for every site while Chrome is open, so use it only for this. The next normal start goes back to the usual settings. Your distribution may use another name for the program, such as <code>google-chrome-stable</code>.</p>
+<p>Edge is built on the same code, so the same advice should apply to it.</p>
+</section>
+<section>
+<h2>Firefox</h2>
+<ul>
+<li><b><a href="https://www.firefox.com/en-US/channel/desktop/">Firefox Nightly</a></b> has WebGPU switched on.</li>
+<li><b>The normal release</b> has it switched off. Open <code>about:config</code>, set <code>dom.webgpu.enabled</code> to <code>true</code> and restart Firefox. Mozilla does not yet support this on Linux, so it may not work on every card.</li>
+</ul>
+</section>
+<section>
+<h2>Graphics drivers</h2>
+<p>WebGPU uses Vulkan here, so a Vulkan driver must be installed. For Intel and AMD cards it comes with Mesa. The package is <code>mesa-vulkan-drivers</code> on Fedora, Debian and Ubuntu. For NVIDIA, install NVIDIA’s own driver.</p>
+<p>Then <a href="./">run the test again</a>.</p>
+</section>
+<section>
+<h2>Sources</h2>
+<p>Browser support changes often. These pages were checked on 30 December 2026 against:</p>
+<ul>
+<li><a href="https://github.com/gpuweb/gpuweb/wiki/Implementation-Status">WebGPU implementation status</a>, kept by the group that writes the standard</li>
+<li><a href="https://developer.chrome.com/blog/new-in-webgpu-144">WebGPU in Chrome 144</a> and <a href="https://developer.chrome.com/blog/new-in-webgpu-147-148">in Chrome 147–148</a>, Chrome for Developers</li>
+<li><a href="https://developer.chrome.com/docs/web-platform/webgpu/troubleshooting-tips">WebGPU troubleshooting</a>, Chrome for Developers</li>
+<li><a href="https://developer.mozilla.org/en-US/docs/Mozilla/Firefox/Experimental_features">Experimental features in Firefox</a>, MDN</li>
+</ul>
+</section>
+</main>
+</body>
+</html>

@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>WebGPU on Windows</title>
+<link rel="stylesheet" href="../assets/site.css">
+</head>
+<body class="site-page">
+<nav class="site-bar" aria-label="Demonstrations"><a href="../">Topology demonstrations</a><a href="../pentagrams/">Pentagrams</a><a href="../spheres/">Spheres</a><a href="../embeddings/">Embeddings</a><a href="../seifert/">Seifert surfaces</a></nav>
+<main>
+<h1>WebGPU on Windows</h1>
+<p>An up-to-date Chrome, Edge or Firefox normally works without any changes. If the <a href="./">test</a> fails, try these steps in order.</p>
+<section>
+<h2>Chrome or Edge</h2>
+<p>You need version 113 or later.</p>
+<ol>
+<li>Update the browser, then restart it.</li>
+<li>Open <code>chrome://settings/system</code> and turn on “Use graphics acceleration when available”.</li>
+<li>Open <code>chrome://gpu</code> and find the WebGPU line. It should say “Hardware accelerated”. If it says “Software only”, update your graphics driver.</li>
+<li>If <code>chrome://gpu</code> says WebGPU is disabled by a blocklist, you can open <code>chrome://flags/#enable-unsafe-webgpu</code>, choose Enabled and restart. This turns off a safety check for every site, so set it back to Default when you have finished.</li>
+</ol>
+<p>Addresses that start with <code>chrome://</code> cannot be links. Copy them into the address bar. In Edge, type <code>edge://</code> instead.</p>
+<p><b>Windows on ARM.</b> WebGPU is off by default in Chrome and Edge on these computers. The setting in step 4 turns it on.</p>
+</section>
+<section>
+<h2>Firefox</h2>
+<p>You need version 141 or later.</p>
+<ol>
+<li>Update Firefox, then restart it.</li>
+<li>In Settings, under General, go to Performance. Clear “Use recommended performance settings” and tick “Use hardware acceleration when available”. If the second box is missing, Firefox does not accept your graphics driver, so update the driver.</li>
+</ol>
+</section>
+<section>
+<h2>Graphics drivers</h2>
+<p>Install driver updates from Windows Update, or from the maker of your computer or graphics card. Restart the computer afterwards.</p>
+<p>Then <a href="./">run the test again</a>.</p>
+</section>
+<section>
+<h2>Sources</h2>
+<p>Browser support changes often. These pages were checked on 30 December 2026 against:</p>
+<ul>
+<li><a href="https://github.com/gpuweb/gpuweb/wiki/Implementation-Status">WebGPU implementation status</a>, kept by the group that writes the standard</li>
+<li><a href="https://developer.chrome.com/docs/web-platform/webgpu/troubleshooting-tips">WebGPU troubleshooting</a>, Chrome for Developers</li>
+<li><a href="https://support.mozilla.org/en-US/kb/performance-settings">Firefox’s performance settings</a>, Mozilla Support</li>
+</ul>
+</section>
+</main>
+</body>
+</html>

@@ -1,0 +1,17 @@
+# Only the files listed here go on the public site. Everything else in this folder stays on this computer.
+/*
+!/.gitignore
+!/.nojekyll
+!/LICENSE
+!/index.html
+!/assets/
+!/pentagrams/
+!/spheres/
+!/embeddings/
+!/seifert/
+!/webgpu/
+!/app-source/
+*~
+.*.sw?
+.#*
+\#*#

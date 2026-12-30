@@ -1,0 +1,7 @@
+/* Makes room for the site bar above the full-height spheres table. Loaded after the page's own styles. */
+body{display:flex;flex-direction:column}
+@media(min-width:821px){.screen{height:calc(100vh - 42px)}}
+.screen .site-note{max-width:none;margin:0 0 10px;padding:5px 12px;font-size:15px}
+.site-credits{margin:4px 20px 22px}
+.site-credits a{display:inline-block;padding:5px 14px;border:1px solid var(--rule);border-radius:6px;background:var(--card);color:var(--ink);font-size:15px;text-decoration:none}
+.site-credits a:hover{border-color:var(--ink)}

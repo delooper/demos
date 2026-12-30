@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Getting WebGPU to work</title>
+<link rel="stylesheet" href="../assets/site.css">
+</head>
+<body class="site-page">
+<nav class="site-bar" aria-label="Demonstrations"><a href="../">Topology demonstrations</a><a href="../pentagrams/">Pentagrams</a><a href="../spheres/">Spheres</a><a href="../embeddings/">Embeddings</a><a href="../seifert/">Seifert surfaces</a></nav>
+<main>
+<h1>Getting WebGPU to work</h1>
+<p>WebGPU lets a web page compute on your graphics card. This page tests whether it works in the browser you are using now.</p>
+<div class="site-test" id="test" role="status"><p><b id="verdict">Testing…</b></p><p id="detail"></p></div>
+<noscript><p>The test needs JavaScript.</p></noscript>
+<h2>Advice for your computer</h2>
+<ul class="site-links">
+<li><a href="windows.html" data-os="windows">Windows</a></li>
+<li><a href="macos.html" data-os="macos">macOS</a></li>
+<li><a href="linux.html" data-os="linux">Linux</a></li>
+</ul>
+<section>
+<h2>Which demonstrations need it</h2>
+<ul>
+<li><b><a href="../pentagrams/">Pentagrams</a>:</b> only “Find Circles”, which computes the circles on a knot you draw. The stored knots play without it.</li>
+<li><b><a href="../seifert/">Seifert surfaces</a>:</b> the 3D view, so everything after drawing the diagram.</li>
+<li><b><a href="../spheres/">Spheres</a> and <a href="../embeddings/">Embeddings</a>:</b> do not use it.</li>
+</ul>
+</section>
+<section>
+<h2>Browsers that have it switched on</h2>
+<div class="site-scroll"><table>
+<tr><th></th><th>Chrome and Edge</th><th>Firefox</th><th>Safari</th></tr>
+<tr><th>Windows</th><td>113 or later</td><td>141 or later</td><td>–</td></tr>
+<tr><th>macOS</th><td>113 or later</td><td>147 or later, Apple silicon only</td><td>26 or later, on macOS 26 or later</td></tr>
+<tr><th>Linux</th><td>144 or later with recent Intel graphics; 147 or later with NVIDIA on Wayland</td><td>Nightly only</td><td>–</td></tr>
+</table></div>
+<p>On Windows computers with an ARM processor, Chrome and Edge still need a setting changed. The <a href="windows.html">Windows page</a> says which.</p>
+</section>
+<section>
+<h2>Phones and tablets</h2>
+<p>Safari has WebGPU on iOS 26 and iPadOS 26, and Chrome has it on many devices with Android 12 or later. The pentagrams page does not run on phones or tablets even so. The two tables do.</p>
+</section>
+<section>
+<h2>Sources</h2>
+<p>Browser support changes often. These pages were checked on 30 December 2026 against:</p>
+<ul>
+<li><a href="https://github.com/gpuweb/gpuweb/wiki/Implementation-Status">WebGPU implementation status</a>, kept by the group that writes the standard</li>
+<li><a href="https://developer.chrome.com/docs/web-platform/webgpu/troubleshooting-tips">WebGPU troubleshooting</a>, Chrome for Developers</li>
+</ul>
+</section>
+</main>
+<script src="test.js"></script>
+</body>
+</html>

@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Topology demonstrations</title>
+<meta name="description" content="Interactive demonstrations about knots, Seifert surfaces, homotopy groups of spheres, and spaces of embeddings.">
+<link rel="stylesheet" href="assets/site.css">
+</head>
+<body class="site-page">
+<main>
+<h1>Topology demonstrations</h1>
+<p>Interactive pages about knots, Seifert surfaces, the homotopy groups of spheres, and the homotopy groups of spaces of embeddings.</p>
+<ul class="site-cards">
+<li><a href="pentagrams/"><img src="assets/pentagrams.svg" alt="A trefoil knot with a round circle through five of its points, joined as a pentagram">
+<h2>Circular pentagrams on knots</h2>
+<p>Five points of a knot that lie on a round circle, followed as one of them travels around the knot.</p>
+<p class="site-status">Computer only; circles on your own knots need WebGPU</p>
+<p class="site-modified" data-app="pentagrams">Last modified <time datetime="2026-12-30">30 December 2026</time></p></a></li>
+<li><a href="spheres/"><img src="assets/spheres.svg" alt="The table of sphere groups in miniature, spheres across and stems down, with cells coloured by published, inferred and unknown">
+<h2>Homotopy groups of spheres</h2>
+<p>The groups <i>π<sub>i</sub></i> <i>S<sup>j</sup></i> up to stem 61, with generators, suspension maps, compositions and Whitehead products.</p>
+<p class="site-status">Table still being revised</p>
+<p class="site-modified" data-app="spheres">Last modified <time datetime="2026-12-30">30 December 2026</time></p></a></li>
+<li><a href="embeddings/"><img src="assets/embeddings.svg" alt="Part of the lattice of embedding groups, with dots coloured by range">
+<h2>Homotopy groups of embedding spaces</h2>
+<p>The groups <i>π</i><sub>2(<i>n</i>−<i>j</i>−2)</sub> Emb(<i>D<sup>j</sup></i>, <i>D<sup>n</sup></i>) on a lattice, each with a confidence rating. The groups <i>π<sub>k</sub></i> with <i>k</i> &lt; 2(<i>n</i>−<i>j</i>−2) can be found from the same table, and the page explains how.</p>
+<p class="site-status">Tables still being extended</p>
+<p class="site-modified" data-app="embeddings">Last modified <time datetime="2026-12-30">30 December 2026</time></p></a></li>
+<li><a href="seifert/"><img src="assets/seifert.svg" alt="Two discs joined by three half-twisted bands: a Seifert surface whose boundary is a trefoil">
+<h2>Seifert surfaces</h2>
+<p>Draw a knot or link, relax it in space, span it with a surface and watch the surface evolve.</p>
+<p class="site-status">First version; needs WebGPU</p>
+<p class="site-modified" data-app="seifert">Last modified <time datetime="2026-12-30">30 December 2026</time></p></a></li>
+</ul>
+<section>
+<h2>WebGPU</h2>
+<p>Two of the demonstrations use WebGPU, which not every browser has switched on: <b>Circular pentagrams on knots</b>, to find the circles on a knot you draw, and <b>Seifert surfaces</b>. The stored knots on the pentagrams page play without it. <a href="webgpu/">Test your browser and get help for Windows, macOS or Linux</a>.</p>
+</section>
+<section>
+<h2>Conventions</h2>
+<dl>
+<dt>Spaces</dt><dd><i>D<sup>n</sup></i> is the closed unit disc and <i>S<sup>n</sup></i> the unit sphere in ℝ<sup><i>n</i>+1</sup>. Emb(<i>D<sup>j</sup></i>, <i>D<sup>n</sup></i>) is the space of smooth embeddings that agree with the standard inclusion near the boundary, so Emb(<i>D</i><sup>1</sup>, <i>D</i><sup>3</sup>) is the space of long knots.</dd>
+<dt>Groups</dt><dd>ℤ/<i>m</i> is the cyclic group of order <i>m</i>.</dd>
+<dt>Confidence ratings</dt><dd>Entries that are not taken from the literature carry a rating out of 10 where one has been given. A rating is a judgement of how likely the entry is to be right. It is not a proof.</dd>
+</dl>
+</section>
+<section>
+<h2>Source code</h2>
+<p>The <a href="https://github.com/delooper/demos">source of this site</a>, including both WebGPU apps, is available under the <a href="LICENSE">GNU General Public License, version 3</a>.</p>
+</section>
+</main>
+</body>
+</html>

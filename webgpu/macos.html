@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>WebGPU on macOS</title>
+<link rel="stylesheet" href="../assets/site.css">
+</head>
+<body class="site-page">
+<nav class="site-bar" aria-label="Demonstrations"><a href="../">Topology demonstrations</a><a href="../pentagrams/">Pentagrams</a><a href="../spheres/">Spheres</a><a href="../embeddings/">Embeddings</a><a href="../seifert/">Seifert surfaces</a></nav>
+<main>
+<h1>WebGPU on macOS</h1>
+<p>Chrome or Edge is the simplest choice, because it works on both Intel and Apple silicon Macs. To see which you have, open the Apple menu and choose About This Mac.</p>
+<section>
+<h2>Safari</h2>
+<p>You need Safari 26 or later <b>and</b> macOS 26 (Tahoe) or later. Safari 26 also runs on macOS Sequoia and Sonoma, but WebGPU does not work there. On those systems, use another browser.</p>
+</section>
+<section>
+<h2>Chrome or Edge</h2>
+<p>You need version 113 or later.</p>
+<ol>
+<li>Update the browser, then restart it.</li>
+<li>Open <code>chrome://settings/system</code> and turn on “Use graphics acceleration when available”.</li>
+<li>Open <code>chrome://gpu</code> and find the WebGPU line. It should say “Hardware accelerated”. If it says “Software only”, install any macOS updates, which include the graphics drivers.</li>
+<li>If <code>chrome://gpu</code> says WebGPU is disabled by a blocklist, you can open <code>chrome://flags/#enable-unsafe-webgpu</code>, choose Enabled and restart. This turns off a safety check for every site, so set it back to Default when you have finished.</li>
+</ol>
+<p>Addresses that start with <code>chrome://</code> cannot be links. Copy them into the address bar. In Edge, type <code>edge://</code> instead.</p>
+</section>
+<section>
+<h2>Firefox</h2>
+<ul>
+<li><b>Apple silicon:</b> you need version 147 or later.</li>
+<li><b>Intel:</b> the normal release does not have WebGPU switched on. Use Chrome or Edge.</li>
+</ul>
+<p>Then <a href="./">run the test again</a>.</p>
+</section>
+<section>
+<h2>Sources</h2>
+<p>Browser support changes often. These pages were checked on 30 December 2026 against:</p>
+<ul>
+<li><a href="https://github.com/gpuweb/gpuweb/wiki/Implementation-Status">WebGPU implementation status</a>, kept by the group that writes the standard</li>
+<li><a href="https://developer.chrome.com/docs/web-platform/webgpu/troubleshooting-tips">WebGPU troubleshooting</a>, Chrome for Developers</li>
+<li><a href="https://bugs.webkit.org/show_bug.cgi?id=299237">WebKit bug 299237</a>, on older versions of macOS</li>
+<li><a href="https://developer.mozilla.org/en-US/docs/Mozilla/Firefox/Experimental_features">Experimental features in Firefox</a>, MDN</li>
+</ul>
+</section>
+</main>
+</body>
+</html>

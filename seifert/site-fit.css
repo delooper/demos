@@ -1,0 +1,4 @@
+/* Makes room for the shared bar above the app, whose own rules for body and nav would misplace it. */
+body{display:grid;grid-template:auto minmax(0,1fr)/auto minmax(0,1fr)}
+.site-bar{grid-column:1/-1;inset:auto;pointer-events:auto}
+@media(max-width:760px){body{display:flex;flex-direction:column}.site-bar{order:-2}body>main{order:-1}}

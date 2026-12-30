@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Seifert surfaces</title>
+<style>/*STYLE*/</style>
+</head>
+<body>
+<aside>
+  <h1>Seifert surfaces</h1>
+  <section>
+    <h2><b>1</b> Diagram</h2>
+    <label class="row">Example <select id="example"><option value="">Draw your own</option></select></label>
+    <form id="code-form" class="row">
+      <input id="code" aria-label="Link code" placeholder="1 -2 1 -2   or   T(3,4)   or   PD code" spellcheck="false" autocomplete="off">
+      <button>Load</button>
+    </form>
+    <div id="components"></div>
+    <p id="invariants" class="note"></p>
+  </section>
+  <section>
+    <h2><b>2</b> Embedding</h2>
+    <div class="row">
+      <button id="embed" class="main">Embed</button>
+      <button id="flow">Flow 2.5 energy</button>
+    </div>
+    <p id="flow-note" class="note">Lays the diagram out by circle packing, then relaxes it.</p>
+  </section>
+  <section>
+    <h2><b>3</b> Surface</h2>
+    <label class="row">Detail <select id="detail"><option value="50">Coarse</option><option value="75" selected>Medium</option><option value="110">Fine</option></select>
+      <button id="build" class="main" type="button">Create surface</button></label>
+    <p id="surface-note" class="note" aria-live="polite">Best after the flow has settled.</p>
+    <div id="evolve-box">
+      <label class="slider"><span>Soap film</span><input id="bend" type="range" min="0" max="0.98" step="0.02" value="0" aria-label="From soap film to stiff sheet"><span>Stiff sheet</span></label>
+      <div class="row"><button id="evolve" class="main">Evolve</button><button id="step">Step</button><button id="refine" title="Divide every triangle into four">Refine</button></div>
+      <div class="row"><button id="equiangulate" title="Flip edges to avoid thin triangles">Equiangulate</button><button id="average" title="Move vertices to the middle of their neighbours">Average</button></div>
+      <p id="evolve-note" class="note"></p>
+    </div>
+  </section>
+  <section>
+    <h2><b>4</b> Appearance</h2>
+    <label class="row">Scene <select id="scene"><option value="plain">Plain background</option><option value="wall">White wall with shadows</option></select></label>
+    <label id="lamp-box" class="slider" title="A small light casts sharp shadows, a large one soft shadows"><span>Light size</span><input id="lamp" type="range" min="0" max="0.6" step="0.005" value="0.06"></label>
+    <label class="row">Preset <select id="preset"></select></label>
+    <label class="row">Material <select id="material"><option value="0">Painted</option><option value="1">Soap film</option></select></label>
+    <label class="slider"><span>Opacity</span><input id="opacity" type="range" min="0.1" max="1" step="0.01" value="1"></label>
+    <label class="slider"><span>Gloss</span><input id="gloss" type="range" min="0" max="1" step="0.01" value="0.5"></label>
+    <label class="row">Colour <select id="scheme"><option value="0">Two sides</option><option value="1">One colour</option><option value="2">Mean curvature</option><option value="3">Gauss curvature</option><option value="4">Direction</option><option value="5">Rainbow</option></select>
+      <input id="front" type="color" aria-label="Front colour"><input id="back" type="color" aria-label="Back colour"></label>
+    <label class="row">Pattern <select id="pattern"><option value="0">Plain</option><option value="1">Holes</option><option value="2">Dimples</option></select></label>
+    <div id="dot-box">
+      <label class="slider"><span>Spacing</span><input id="spacing" type="range" min="0.06" max="0.4" step="0.005" value="0.15"></label>
+      <label class="slider"><span>Size</span><input id="fill" type="range" min="0.25" max="0.92" step="0.01" value="0.7"></label>
+    </div>
+    <label class="slider"><span>Link</span><input id="tube" type="range" min="0" max="0.09" step="0.001" value="0.028" aria-label="Thickness of the link"></label>
+    <div class="row checks"><label><input id="lines" type="checkbox"> Mesh lines</label><label><input id="shadow" type="checkbox" checked> Shadows</label><label><input id="spin" type="checkbox"> Spin</label><label id="ground-box">Background <input id="ground" type="color"></label></div>
+    <div class="row"><button id="png">Save picture</button><button id="obj">Save for printing (OBJ)</button></div>
+  </section>
+</aside>
+<main>
+  <nav>
+    <div class="tabs" role="tablist"><button id="tab-diagram" role="tab">Diagram</button><button id="tab-space" role="tab">3D view</button></div>
+    <div id="diagram-tools"><button id="undo">Undo</button><button id="alternate">Make alternating</button><button id="mirror">Mirror</button><button id="fit">Fit</button><button id="clear">Clear</button></div>
+  </nav>
+  <canvas id="diagram"></canvas>
+  <canvas id="space"></canvas>
+  <p id="hint"></p>
+  <p id="error" role="alert" hidden></p>
+</main>
+<dialog id="print" aria-labelledby="print-title">
+  <form id="print-form">
+    <h2 id="print-title">Save for printing (OBJ)</h2>
+    <label class="row"><span>Diameter</span><input id="print-diameter" type="number" min="1" max="5000" step="any" value="100" required> mm</label>
+    <label class="row"><span>Thickness</span><input id="print-thickness" type="number" min="0" step="any" value="2" required> mm</label>
+    <p id="print-parts" class="note"></p>
+    <p class="note">The diameter is the largest distance between two points of the print. Thickness 0 saves the bare surface alone. One unit in the file is 1 mm.</p>
+    <p id="print-note" class="note" aria-live="polite"></p>
+    <div class="row"><button id="print-save" class="main">Save</button><button id="print-close" type="button">Close</button></div>
+  </form>
+</dialog>
+<script id="app">/*SCRIPT*/</script>
+</body>
+</html>
