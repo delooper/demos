@@ -73,7 +73,7 @@ sup,sub{font-size:.72em;line-height:0}
 <svg id="plot" tabindex="0" role="application" aria-label="Lattice of dots, j from 1 to 24 across and n from 3 to 54 up. Use the arrow keys to move; the details are read out."></svg>
 <div class="side"><div id="panel"></div><div id="live" aria-live="polite" style="position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)"></div><ul class="key" id="key"></ul></div>
 </div>
-<p class="notice"><b>Not checked by a person.</b> Everything marked “inference” on this page is Claude’s argument or computation, which no person has checked. Ratings are confidence out of 10. The tables are still being revised; this copy was installed on 30 December 2026.</p>
+<p class="notice"><b>Not checked by a person.</b> Everything marked “inference” on this page is Claude’s argument or computation, which no person has checked. Ratings are confidence out of 10. The tables are still being revised; this copy was installed on 31 December 2026.</p>
 <section id="lower"><h2>Degrees below 2(<i>n</i> − <i>j</i> − 2)</h2>
 <p>The table also covers <i>π<sub>k</sub></i> Emb(<i>D<sup>j</sup></i>, <i>D<sup>n</sup></i>) for 0 ≤ <i>k</i> &lt; 2(<i>n</i> − <i>j</i> − 2), when <i>n</i> − <i>j</i> ≥ 3. Put <i>m</i> = 2(<i>n</i> − <i>j</i> − 2) − <i>k</i> and move <i>m</i> steps down the diagonal, to the dot (<i>j</i> − <i>m</i>, <i>n</i> − <i>m</i>).</p>
 <ul style="columns:1">
@@ -96,9 +96,9 @@ sup,sub{font-size:.72em;line-height:0}
 <li><b>Ratings</b> are confidence out of 10. “Published” means a theorem in the literature. “Inference” means Claude’s argument or computation.</li>
 <li><b>How sure the whole picture is.</b> A rating is for one entry at a time. That all the groups with <i>j</i> = 13 to 16 are right at once is rated only 8/10. About 40 extensions by ℤ/2 were settled by separate arguments by hand. A second check found one wrong family (<i>j</i> = 16, <i>n</i> − <i>j</i> ≡ 1 mod 16; corrected here on 25 December, 16:50 UTC, with the same orders as before) and confirmed the other entries. It did not recheck the orders of the groups.</li>
 <li><b>Above the top row.</b> For <i>j</i> ≤ 16 the groups are computed for every <i>n</i>, in classes of <i>n</i> − <i>j</i> (inference, 9/10). The page stops at <i>n</i> = 54.</li>
-<li><b>Columns <i>j</i> = 17 to 24 are work in progress.</b> For these columns the page gives the rank, the odd torsion, the order of the 2-part (or a short list of possible orders), the image of <i>μ</i>, and the structure of the 2-part where it is known. New on 30 December, 20 h UTC: the orders at (23,34), (24,31), (24,35) and (24,37) are settled: 2<sup>12</sup>, 2<sup>13</sup>, 2<sup>14</sup> and 2<sup>18</sup> (9/10 each), and so are the groups at (23,34) and (24,35) (8.5/10 each). The open differential for <i>n</i> − <i>j</i> = 11 is zero, because its source comes from a knotted sphere with trivial normal bundle, built from the Kervaire class <i>θ</i><sub>4</sub> on <i>S</i><sup>16</sup>. Those for <i>n</i> − <i>j</i> = 7 and 13 are zero, because every possible target maps to a class that is known to survive, once in the relative groups of (<i>S</i><sup>11</sup>, <i>S</i><sup>5</sup>) and once in the stable spectrum. At 19 h the orders at (23,32) and (24,33) were settled: 2<sup>30</sup> and 2<sup>39</sup> (9/10 each). The open differentials for <i>n</i> − <i>j</i> = 9 are zero. Most of them are excluded because Spin(9) acts transitively on <i>S</i><sup>15</sup>, so that the maps Spin(9) → <i>S</i><sup>8</sup> factor through a Hopf map. At 18 h the orders at (22,32) and (23,33) were settled: 2<sup>15</sup> and 2<sup>10</sup> (9/10 each), and so were their groups (8.5/10 each). Earlier on the same day the orders at (19,32), (20,33) and (24,39) were settled: 2<sup>21</sup>, 2<sup>20</sup> and 2<sup>22</sup> (9/10 each), with the groups at (19,32) and (20,33) (8.5/10). (19,32) and (20,33) depended on one open differential of the Adams spectral sequence. It is zero, because an element of order 16 would have no room otherwise. At (24,39) one class lifts to homotopy, by a comparison with the homotopy groups of <i>S</i><sup>14</sup> and <i>S</i><sup>25</sup> in J. Baer’s tables, and another class is not hit, by a map to K-theory. Also on 30 December: the orders at (20,35), (21,36), (22,48), (22,53), (23,49), (23,54), (24,49), (24,50), (24,53) and (24,54) were settled and the one at (24,45) was narrowed to two values (9/10 each), so every point with <i>n</i> ≥ 2<i>j</i> + 1 has one order. These arguments are by hand: comparison with a complex of five cells, a transfer map, the differentials that J. Baer computed on <i>S</i><sup>25</sup>, the stable homotopy of stunted projective spaces, a Toda bracket and a quadratic construction. Earlier on 30 December a fault in the program that lists the possible groups was repaired and all lists were made again; no group shown here changed (<i>n</i> ≤ 54). The groups at (18,35), (20,33), (20,41), (20,49), (21,28), (21,32), (22,33), (23,29), (23,36), (24,43), (24,47) and (24,51) need, besides the program, a map to K-theory or to topological modular forms, or a bracket argument, by hand. The comparison across neighbouring points uses 32,847 homomorphisms between 2,917 groups and shows no contradiction. Structures: a program lists every group that fits the Adams spectral sequence (the unstable one if 2<i>n</i> < 3<i>j</i> + 3), its products, K-theory and those homomorphisms. Where one group is left the page shows it (8.5/10); where two or three are left it shows them all. All groups with <i>n</i> − <i>j</i> = 5 and the one at (20,23) come from an argument by hand from the homotopy groups of <i>S</i><sup>3</sup> and <i>S</i><sup>7</sup>. Eighteen other groups, (18,31), (18,39), (18,47), (19,32), (20,32), (20,35), (20,40), (20,48), (21,36), (21,38), (21,52), (21,54), (22,32), (22,48), (22,49), (23,33), (23,39) and (23,49), need an argument by hand on top of the program (8.5/10). The other structures, and the 3 orders that are still a range, are being computed (inference throughout, rated point by point).</li>
+<li><b>Columns <i>j</i> = 17 to 24 are work in progress.</b> For these columns the page gives the rank, the odd torsion, the order of the 2-part (or a short list of possible orders), the image of <i>μ</i>, and the structure of the 2-part where it is known. On 31 December, 13 h UTC: at (24,33) the 2-torsion is ℤ/16 ⊕ (ℤ/8)<sup>5</sup> ⊕ (ℤ/2)<sup>20</sup> (8.5/10). The extensions are worked out by hand, with maps to the homotopy groups of <i>S</i><sup>6</sup> and <i>S</i><sup>7</sup>, a map to K-theory and a product with <i>ν</i>. At 11 h UTC: at (24,41) the 2-torsion is (ℤ/32)<sup>2</sup> ⊕ ℤ/16 ⊕ (ℤ/8)<sup>3</sup> ⊕ (ℤ/2)<sup>16</sup> (8.5/10). The extensions are worked out by hand, with exact values of the map to K-theory; the generator of the image of <i>J</i> in stem 23 is divisible by 2 on the bottom cell. At 10 h UTC: at (24,49) the 2-torsion is ℤ/32 ⊕ ℤ/16 ⊕ (ℤ/8)<sup>4</sup> ⊕ (ℤ/2)<sup>10</sup> (8.5/10). The extensions are worked out by hand from the last page of the spectral sequence, with exact values of the map to K-theory, two Toda brackets and a power operation. At 8 h UTC: at (24,37) the 2-torsion is ℤ/128 ⊕ (ℤ/8)<sup>2</sup> ⊕ (ℤ/2)<sup>5</sup> and at (24,53) it is ℤ/64 ⊕ (ℤ/8)<sup>2</sup> ⊕ (ℤ/2)<sup>6</sup> (8.5/10 each). The map to K-theory is known exactly on the elements that come from real projective space, and this excludes the other groups that the program had left. At 5 h UTC two groups were settled. At (24,31) the 2-torsion is (ℤ/8)<sup>2</sup> ⊕ ℤ/4 ⊕ (ℤ/2)<sup>5</sup> (8.5/10): five groups were possible, and the stable homotopy groups of spheres in stems 34 and 35 together with those of <i>S</i><sup>5</sup> and <i>S</i><sup>11</sup> exclude the other four. At (22,29) the 2-torsion is ℤ/16 ⊕ (ℤ/4)<sup>3</sup> ⊕ (ℤ/2)<sup>9</sup> (8.5/10): a Toda bracket gives a generator whose double comes from the stable homotopy groups of spheres and has order 2, and this excludes the other group. At 4 h UTC five groups were settled (8.5/10 each). At (20,29) and (22,30) a homomorphism to the homotopy groups of <i>S</i><sup>7</sup>, made from a half-spin representation, excludes the other group. At (19,28) real K-theory splits off a summand ℤ/8 and excludes the two others. At (23,45) the 2-torsion is (ℤ/2)<sup>7</sup>: two possible extensions are excluded by hand, the second one with the help of quaternionic projective spaces. At (21,41) the 2-torsion is ℤ/8 ⊕ ℤ/4 ⊕ (ℤ/2)<sup>4</sup>: the rule for hidden values, applied to multiplication by 2 itself, excludes the other group. At 3 h UTC five groups were settled, namely (22,37), (22,53), (23,42), (24,38) and (24,54). Where a map between two of the spectra is zero in the filtration in which its value is expected, the program now computes the value one filtration higher, from the first differential on the third term of the exact sequence. This gives about 14,000 new conditions, and none of them contradicts a group shown here. At 2 h UTC ten groups were settled: (19,36), (19,52), (21,30), (21,46), (23,31), (23,47), (23,48), (24,34), (24,46) and (24,50). Three arguments by hand exclude the other possibilities. For <i>n</i> − <i>j</i> = 8, 9, 24 and 25 the class 4<i>νκ̄</i> on the bottom cell is not zero, so 4<i>κ̄</i> on the bottom cell is not 8 times a torsion element. At (19,36), (19,52) and (23,48) a map between two spectra has a value that shows up only one filtration higher, and that value fixes the group. For <i>n</i> − <i>j</i> ≡ 2 mod 4 and <i>j</i> = 24 every element of the real connective K-homology in question is a multiple of <i>η</i>, so twice an element is zero there. On 30 December the orders at (19,32), (20,33), (20,35), (21,36), (22,32), (22,48), (22,53), (23,32), (23,33), (23,34), (23,49), (23,54), (24,31), (24,33), (24,35), (24,37), (24,39), (24,49), (24,50), (24,53) and (24,54) were settled (9/10 each), and the one at (24,45) was narrowed to two values. Every point with <i>n</i> ≥ 2<i>j</i> + 1 has one order. These arguments are by hand, and the document with the tables names them one by one. Also on 30 December a fault in the program that lists the possible groups was repaired and all lists were made again. No group shown here changed (<i>n</i> ≤ 54). The groups at (18,35), (20,33), (20,41), (20,49), (21,28), (21,32), (22,29), (22,33), (23,29), (23,36), (24,37), (24,43), (24,47), (24,51) and (24,53) need, besides the program, a map to K-theory or to topological modular forms, or a bracket argument, by hand. The comparison across neighbouring points uses 32,904 homomorphisms between 2,921 groups and shows no contradiction. Structures: a program lists every group that fits the Adams spectral sequence (the unstable one if 2<i>n</i> < 3<i>j</i> + 3), its products, K-theory and those homomorphisms. Where one group is left the page shows it (8.5/10); where two or three are left it shows them all. All groups with <i>n</i> − <i>j</i> = 5 and the one at (20,23) come from an argument by hand from the homotopy groups of <i>S</i><sup>3</sup> and <i>S</i><sup>7</sup>. Thirty-seven other groups need an argument by hand on top of the program (8.5/10): the ten of 2 h UTC, (19,28), (20,29), (22,30), (24,31), (24,38), (24,54), (18,31), (18,39), (18,47), (19,32), (20,32), (20,35), (20,40), (20,48), (21,36), (21,38), (21,52), (21,54), (22,32), (22,48), (22,49), (23,33), (23,34), (23,39), (23,45), (23,49) and (24,35). The other structures, and the 3 orders that are still a range, are being computed (inference throughout, rated point by point).</li>
 </ul>
-<p class="sub">Built from the project’s tables as they were on 2026-12-30, 19:43 UTC.</p></section>
+<p class="sub">Built from the project’s tables as they were on 2026-12-31, 12:44 UTC.</p></section>
 <div id="tip"></div>
 <section><h2>About</h2>
 <p>Emb(<i>D<sup>j</sup></i>, <i>D<sup>n</sup></i>) is the space of smooth embeddings that agree with the standard inclusion near the boundary. For <i>j</i> = 1 these are long knots. The invariant <i>μ</i> is defined by counting quadrisecants, as it is for classical knots in the reference below.</p>
@@ -897,7 +897,7 @@ const POINTS=[
 {"j":19,"n":25,"b":"C","s":"full","ring":false,"mu":"2Z","mw":"rule","mr":9,"gr":9,"gw":null,"r":2,"two":[2],"o2":null,"odd":[],"cls":null},
 {"j":19,"n":26,"b":"C","s":"full","ring":false,"mu":"Z/2","mw":"ker","mr":8.5,"gr":8.5,"gw":"str","r":0,"two":[8,4,2,2,2],"o2":null,"odd":[],"cls":null},
 {"j":19,"n":27,"b":"C","s":"full","ring":false,"mu":"2Z","mw":"rule","mr":9,"gr":8.5,"gw":"str","r":2,"two":[2,2,2,2,2,2,2],"o2":null,"odd":[],"cls":null},
-{"j":19,"n":28,"b":"C","s":"part","ring":false,"mu":"0","mw":"rule","mr":9,"gr":9,"gw":null,"r":0,"two":null,"o2":[4194304],"odd":[3],"cls":null,"cand":[[32,8,8,4,4,2,2,2,2,2,2,2],[16,8,8,4,4,4,2,2,2,2,2,2],[8,8,8,8,4,4,2,2,2,2,2,2]]},
+{"j":19,"n":28,"b":"C","s":"full","ring":false,"mu":"0","mw":"rule","mr":9,"gr":8.5,"gw":"sth","r":0,"two":[8,8,8,8,4,4,2,2,2,2,2,2],"o2":null,"odd":[3],"cls":null},
 {"j":19,"n":29,"b":"C","s":"full","ring":false,"mu":"2Z","mw":"rule","mr":9,"gr":8.5,"gw":"str","r":2,"two":[8,2,2],"o2":null,"odd":[],"cls":null},
 {"j":19,"n":30,"b":"B","s":"full","ring":false,"mu":"0","mw":"rule","mr":9,"gr":8.5,"gw":"str","r":0,"two":[8,8,2,2,2,2],"o2":null,"odd":[],"cls":null},
 {"j":19,"n":31,"b":"B","s":"full","ring":false,"mu":"2Z","mw":"rule","mr":9,"gr":8.5,"gw":"str","r":2,"two":[2,2,2,2],"o2":null,"odd":[],"cls":null},
@@ -905,7 +905,7 @@ const POINTS=[
 {"j":19,"n":33,"b":"B","s":"full","ring":false,"mu":"2Z","mw":"rule","mr":9,"gr":8.5,"gw":"str","r":2,"two":[2,2],"o2":null,"odd":[],"cls":null},
 {"j":19,"n":34,"b":"B","s":"full","ring":false,"mu":"0","mw":"calc","mr":9,"gr":8.5,"gw":"str","r":0,"two":[2,2,2],"o2":null,"odd":[],"cls":null},
 {"j":19,"n":35,"b":"B","s":"full","ring":false,"mu":"2Z","mw":"calc","mr":9,"gr":8.5,"gw":"str","r":2,"two":[2,2,2,2,2,2,2],"o2":null,"odd":[],"cls":null},
-{"j":19,"n":36,"b":"B","s":"part","ring":false,"mu":"Z/2","mw":"calc","mr":9,"gr":9,"gw":null,"r":0,"two":null,"o2":[67108864],"odd":[3],"cls":null,"cand":[[16,8,8,8,8,4,4,2,2,2,2,2,2],[8,8,8,8,8,8,4,2,2,2,2,2,2]]},
+{"j":19,"n":36,"b":"B","s":"full","ring":false,"mu":"Z/2","mw":"calc","mr":9,"gr":8.5,"gw":"sth","r":0,"two":[8,8,8,8,8,8,4,2,2,2,2,2,2],"o2":null,"odd":[3],"cls":null},
 {"j":19,"n":37,"b":"B","s":"full","ring":false,"mu":"2Z","mw":"calc","mr":9,"gr":8.5,"gw":"str","r":2,"two":[8,2,2],"o2":null,"odd":[],"cls":null},
 {"j":19,"n":38,"b":"B","s":"full","ring":false,"mu":"Z/2","mw":"calc","mr":9,"gr":8.5,"gw":"str","r":0,"two":[16,8,2,2,2],"o2":null,"odd":[],"cls":null},
 {"j":19,"n":39,"b":"A","s":"full","ring":false,"mu":"2Z","mw":"ste","mr":9,"gr":8.5,"gw":"str","r":2,"two":[2,2,2,2],"o2":null,"odd":[],"cls":null},
@@ -921,7 +921,7 @@ const POINTS=[
 {"j":19,"n":49,"b":"A","s":"full","ring":false,"mu":"2Z","mw":"ste","mr":9,"gr":9,"gw":null,"r":2,"two":[2],"o2":null,"odd":[],"cls":null},
 {"j":19,"n":50,"b":"A","s":"full","ring":false,"mu":"0","mw":"ste","mr":9,"gr":8.5,"gw":"str","r":0,"two":[2,2,2,2],"o2":null,"odd":[],"cls":null},
 {"j":19,"n":51,"b":"A","s":"full","ring":false,"mu":"2Z","mw":"ste","mr":9,"gr":8.5,"gw":"str","r":2,"two":[2,2,2,2,2,2,2],"o2":null,"odd":[],"cls":null},
-{"j":19,"n":52,"b":"A","s":"part","ring":false,"mu":"Z/2","mw":"calc","mr":8.5,"gr":9,"gw":null,"r":0,"two":null,"o2":[8388608],"odd":[],"cls":null,"cand":[[16,8,8,8,4,4,2,2,2,2,2,2],[8,8,8,8,8,4,2,2,2,2,2,2]]},
+{"j":19,"n":52,"b":"A","s":"full","ring":false,"mu":"Z/2","mw":"calc","mr":8.5,"gr":8.5,"gw":"sth","r":0,"two":[8,8,8,8,8,4,2,2,2,2,2,2],"o2":null,"odd":[],"cls":null},
 {"j":19,"n":53,"b":"A","s":"full","ring":false,"mu":"2Z","mw":"ste","mr":9,"gr":8.5,"gw":"str","r":2,"two":[8,2,2],"o2":null,"odd":[],"cls":null},
 {"j":19,"n":54,"b":"A","s":"full","ring":false,"mu":"Z/2","mw":"vec","mr":9,"gr":8.5,"gw":"str","r":0,"two":[16,8,2,2],"o2":null,"odd":[],"cls":null},
 {"j":20,"n":22,"b":"K","s":"knots","mu":"0","ring":false,"mr":9},
@@ -931,7 +931,7 @@ const POINTS=[
 {"j":20,"n":26,"b":"C","s":"full","ring":false,"mu":"0","mw":"even","mr":9,"gr":8.5,"gw":"str","r":0,"two":[4],"o2":null,"odd":[],"cls":null},
 {"j":20,"n":27,"b":"C","s":"full","ring":false,"mu":"0","mw":"kth","mr":9,"gr":8.5,"gw":"str","r":0,"two":[16,4,2,2,2,2],"o2":null,"odd":[3,5,27],"cls":null},
 {"j":20,"n":28,"b":"C","s":"full","ring":false,"mu":"0","mw":"even","mr":9,"gr":8.5,"gw":"str","r":0,"two":[2,2,2,2,2,2,2,2,2,2,2,2,2],"o2":null,"odd":[],"cls":null},
-{"j":20,"n":29,"b":"C","s":"part","ring":false,"mu":"0","mw":"kth","mr":9,"gr":9,"gw":null,"r":0,"two":null,"o2":[2097152],"odd":[3,3],"cls":null,"cand":[[16,8,8,4,2,2,2,2,2,2,2,2,2],[16,8,8,2,2,2,2,2,2,2,2,2,2,2]]},
+{"j":20,"n":29,"b":"C","s":"full","ring":false,"mu":"0","mw":"kth","mr":9,"gr":8.5,"gw":"sth","r":0,"two":[16,8,8,2,2,2,2,2,2,2,2,2,2,2],"o2":null,"odd":[3,3],"cls":null},
 {"j":20,"n":30,"b":"C","s":"full","ring":false,"mu":"0","mw":"even","mr":9,"gr":8.5,"gw":"str","r":0,"two":[2,2,2,2,2,2],"o2":null,"odd":[3],"cls":null},
 {"j":20,"n":31,"b":"C","s":"full","ring":false,"mu":"0","mw":"kth","mr":9,"gr":8.5,"gw":"str","r":0,"two":[8,4,4,2,2,2,2,2,2,2],"o2":null,"odd":[3,3,25],"cls":null},
 {"j":20,"n":32,"b":"B","s":"full","ring":false,"mu":"0","mw":"even","mr":9,"gr":8.5,"gw":"sth","r":0,"two":[4,4,2,2,2,2,2],"o2":null,"odd":[],"cls":null},
@@ -964,7 +964,7 @@ const POINTS=[
 {"j":21,"n":27,"b":"C","s":"full","ring":true,"mu":"Z","mw":"ker","mr":8.5,"gr":8.5,"gw":"str","r":1,"two":[8,4,2,2],"o2":null,"odd":[],"cls":null},
 {"j":21,"n":28,"b":"C","s":"full","ring":false,"mu":"0","mw":"rule","mr":9,"gr":8.5,"gw":"kth","r":1,"two":[8,8,2,2,2,2,2,2,2,2],"o2":null,"odd":[3,3,3],"cls":null},
 {"j":21,"n":29,"b":"C","s":"full","ring":false,"mu":"2Z","mw":"rule","mr":9,"gr":8.5,"gw":"str","r":1,"two":[8,8,4,4,2,2,2,2],"o2":null,"odd":[],"cls":null},
-{"j":21,"n":30,"b":"C","s":"part","ring":false,"mu":"0","mw":"rule","mr":9,"gr":9,"gw":null,"r":1,"two":null,"o2":[8192],"odd":[],"cls":null,"cand":[[16,8,4,2,2,2,2],[8,8,8,2,2,2,2]]},
+{"j":21,"n":30,"b":"C","s":"full","ring":false,"mu":"0","mw":"rule","mr":9,"gr":8.5,"gw":"sth","r":1,"two":[8,8,8,2,2,2,2],"o2":null,"odd":[],"cls":null},
 {"j":21,"n":31,"b":"C","s":"full","ring":false,"mu":"2Z","mw":"rule","mr":9,"gr":8.5,"gw":"str","r":1,"two":[8,2,2,2,2,2,2,2],"o2":null,"odd":[],"cls":null},
 {"j":21,"n":32,"b":"C","s":"full","ring":false,"mu":"0","mw":"rule","mr":9,"gr":8.5,"gw":"kth","r":1,"two":[16,16,2,2,2,2,2,2,2],"o2":null,"odd":[3,3],"cls":null},
 {"j":21,"n":33,"b":"B","s":"full","ring":false,"mu":"2Z","mw":"rule","mr":9,"gr":8.5,"gw":"str","r":1,"two":[8,4,2,2,2,2],"o2":null,"odd":[],"cls":null},
@@ -975,12 +975,12 @@ const POINTS=[
 {"j":21,"n":38,"b":"B","s":"full","ring":false,"mu":"0","mw":"calc","mr":9,"gr":8.5,"gw":"sth","r":1,"two":[8,8,8,2,2,2,2],"o2":null,"odd":[3],"cls":null},
 {"j":21,"n":39,"b":"B","s":"full","ring":true,"mu":"Z","mw":"calc","mr":9,"gr":8.5,"gw":"str","r":1,"two":[8,2,2,2,2,2,2,2,2],"o2":null,"odd":[],"cls":null},
 {"j":21,"n":40,"b":"B","s":"full","ring":false,"mu":"0","mw":"calc","mr":9,"gr":8.5,"gw":"str","r":1,"two":[16,8,2,2,2,2,2,2],"o2":null,"odd":[3],"cls":null},
-{"j":21,"n":41,"b":"B","s":"part","ring":false,"mu":"2Z","mw":"calc","mr":9,"gr":9,"gw":null,"r":1,"two":null,"o2":[512],"odd":[],"cls":null},
+{"j":21,"n":41,"b":"B","s":"full","ring":false,"mu":"2Z","mw":"calc","mr":9,"gr":8.5,"gw":"str","r":1,"two":[8,4,2,2,2,2],"o2":null,"odd":[],"cls":null},
 {"j":21,"n":42,"b":"B","s":"full","ring":false,"mu":"0","mw":"calc","mr":9,"gr":8.5,"gw":"str","r":1,"two":[4,2,2,2],"o2":null,"odd":[],"cls":null},
 {"j":21,"n":43,"b":"A","s":"full","ring":true,"mu":"Z","mw":"ker","mr":8.5,"gr":8.5,"gw":"str","r":1,"two":[8,4],"o2":null,"odd":[],"cls":null},
 {"j":21,"n":44,"b":"A","s":"full","ring":false,"mu":"0","mw":"ste","mr":9,"gr":8.5,"gw":"str","r":1,"two":[8,2,2,2,2,2,2,2],"o2":null,"odd":[3],"cls":null},
 {"j":21,"n":45,"b":"A","s":"full","ring":false,"mu":"2Z","mw":"ste","mr":9,"gr":8.5,"gw":"str","r":1,"two":[8,4,4,4,2,2,2],"o2":null,"odd":[],"cls":null},
-{"j":21,"n":46,"b":"A","s":"part","ring":false,"mu":"0","mw":"ste","mr":9,"gr":9,"gw":null,"r":1,"two":null,"o2":[4096],"odd":[3],"cls":null,"cand":[[16,8,4,2,2,2],[8,8,8,2,2,2]]},
+{"j":21,"n":46,"b":"A","s":"full","ring":false,"mu":"0","mw":"ste","mr":9,"gr":8.5,"gw":"sth","r":1,"two":[8,8,8,2,2,2],"o2":null,"odd":[3],"cls":null},
 {"j":21,"n":47,"b":"A","s":"full","ring":false,"mu":"2Z","mw":"ste","mr":9,"gr":8.5,"gw":"str","r":1,"two":[8,2,2,2,2,2,2],"o2":null,"odd":[],"cls":null},
 {"j":21,"n":48,"b":"A","s":"full","ring":false,"mu":"0","mw":"ste","mr":9,"gr":8.5,"gw":"str","r":1,"two":[16,2,2,2,2,2],"o2":null,"odd":[],"cls":null},
 {"j":21,"n":49,"b":"A","s":"full","ring":false,"mu":"2Z","mw":"ste","mr":9,"gr":8.5,"gw":"str","r":1,"two":[8,4,2,2,2],"o2":null,"odd":[],"cls":null},
@@ -994,15 +994,15 @@ const POINTS=[
 {"j":22,"n":26,"b":"C","s":"full","ring":false,"mu":"0","mw":"even","mr":9,"gr":8.5,"gw":"str","r":0,"two":[4,2,2,2],"o2":null,"odd":[5,7,9],"cls":null},
 {"j":22,"n":27,"b":"C","s":"full","ring":false,"mu":"0","mw":"kth","mr":9,"gr":8,"gw":"x9h","r":0,"two":[4,2,2,2,2,2],"o2":null,"odd":[3,9],"cls":null},
 {"j":22,"n":28,"b":"C","s":"full","ring":false,"mu":"0","mw":"even","mr":9,"gr":8.5,"gw":"str","r":0,"two":[16,2,2,2,2,2,2],"o2":null,"odd":[5,27],"cls":null},
-{"j":22,"n":29,"b":"C","s":"part","ring":false,"mu":"0","mw":"kth","mr":9,"gr":9,"gw":null,"r":0,"two":null,"o2":[524288],"odd":[3],"cls":null},
-{"j":22,"n":30,"b":"C","s":"part","ring":false,"mu":"0","mw":"even","mr":9,"gr":9,"gw":null,"r":0,"two":null,"o2":[16384],"odd":[3],"cls":null,"cand":[[16,8,4,2,2,2,2,2],[16,8,2,2,2,2,2,2,2]]},
+{"j":22,"n":29,"b":"C","s":"full","ring":false,"mu":"0","mw":"kth","mr":9,"gr":8.5,"gw":"brk","r":0,"two":[16,4,4,4,2,2,2,2,2,2,2,2,2],"o2":null,"odd":[3],"cls":null},
+{"j":22,"n":30,"b":"C","s":"full","ring":false,"mu":"0","mw":"even","mr":9,"gr":8.5,"gw":"sth","r":0,"two":[16,8,2,2,2,2,2,2,2],"o2":null,"odd":[3],"cls":null},
 {"j":22,"n":31,"b":"C","s":"full","ring":false,"mu":"0","mw":"kth","mr":9,"gr":8.5,"gw":"str","r":0,"two":[2,2,2,2,2,2,2,2,2,2,2,2,2,2],"o2":null,"odd":[],"cls":null},
 {"j":22,"n":32,"b":"C","s":"full","ring":false,"mu":"0","mw":"even","mr":9,"gr":8.5,"gw":"sth","r":0,"two":[8,8,2,2,2,2,2,2,2,2,2],"o2":null,"odd":[3,25],"cls":null},
 {"j":22,"n":33,"b":"C","s":"full","ring":false,"mu":"0","mw":"kth","mr":9,"gr":8.5,"gw":"kth","r":0,"two":[32,4,4,4,2,2,2,2,2],"o2":null,"odd":[3],"cls":null},
 {"j":22,"n":34,"b":"C","s":"full","ring":false,"mu":"0","mw":"even","mr":9,"gr":8.5,"gw":"str","r":0,"two":[16,2,2,2,2,2],"o2":null,"odd":[3,3,11],"cls":null},
 {"j":22,"n":35,"b":"B","s":"full","ring":false,"mu":"0","mw":"kth","mr":9,"gr":8.5,"gw":"str","r":0,"two":[8,4,2,2,2],"o2":null,"odd":[],"cls":null},
 {"j":22,"n":36,"b":"B","s":"full","ring":false,"mu":"0","mw":"even","mr":9,"gr":8.5,"gw":"str","r":0,"two":[128,2,2,2,2,2],"o2":null,"odd":[5,27],"cls":null},
-{"j":22,"n":37,"b":"B","s":"part","ring":false,"mu":"0","mw":"kth","mr":9,"gr":9,"gw":null,"r":0,"two":null,"o2":[131072],"odd":[27],"cls":null,"cand":[[16,4,4,2,2,2,2,2,2,2,2,2],[16,4,2,2,2,2,2,2,2,2,2,2,2]]},
+{"j":22,"n":37,"b":"B","s":"full","ring":false,"mu":"0","mw":"kth","mr":9,"gr":8.5,"gw":"str","r":0,"two":[16,4,2,2,2,2,2,2,2,2,2,2,2],"o2":null,"odd":[27],"cls":null},
 {"j":22,"n":38,"b":"B","s":"full","ring":false,"mu":"0","mw":"even","mr":9,"gr":8.5,"gw":"str","r":0,"two":[128,8,2,2,2,2,2,2,2,2],"o2":null,"odd":[27],"cls":null},
 {"j":22,"n":39,"b":"B","s":"full","ring":false,"mu":"0","mw":"kth","mr":9,"gr":8.5,"gw":"str","r":0,"two":[2,2,2,2,2,2,2,2,2,2,2,2,2,2,2],"o2":null,"odd":[],"cls":null},
 {"j":22,"n":40,"b":"B","s":"full","ring":false,"mu":"0","mw":"even","mr":9,"gr":8.5,"gw":"str","r":0,"two":[32,8,2,2,2,2,2,2,2,2,2],"o2":null,"odd":[7,9],"cls":null},
@@ -1018,7 +1018,7 @@ const POINTS=[
 {"j":22,"n":50,"b":"A","s":"full","ring":false,"mu":"0","mw":"even","mr":9,"gr":8.5,"gw":"str","r":0,"two":[16,2,2,2,2],"o2":null,"odd":[3],"cls":null},
 {"j":22,"n":51,"b":"A","s":"full","ring":false,"mu":"0","mw":"kth","mr":9,"gr":8.5,"gw":"str","r":0,"two":[2,2,2,2,2],"o2":null,"odd":[],"cls":null},
 {"j":22,"n":52,"b":"A","s":"full","ring":false,"mu":"0","mw":"even","mr":9,"gr":8.5,"gw":"str","r":0,"two":[32,2,2,2,2,2,2],"o2":null,"odd":[3,3,5],"cls":null},
-{"j":22,"n":53,"b":"A","s":"part","ring":false,"mu":"0","mw":"kth","mr":9,"gr":9,"gw":null,"r":0,"two":null,"o2":[16384],"odd":[],"cls":null,"cand":[[16,4,2,2,2,2,2,2,2,2],[16,2,2,2,2,2,2,2,2,2,2]]},
+{"j":22,"n":53,"b":"A","s":"full","ring":false,"mu":"0","mw":"kth","mr":9,"gr":8.5,"gw":"str","r":0,"two":[16,2,2,2,2,2,2,2,2,2,2],"o2":null,"odd":[],"cls":null},
 {"j":22,"n":54,"b":"A","s":"full","ring":false,"mu":"0","mw":"even","mr":9,"gr":8.5,"gw":"str","r":0,"two":[64,8,2,2,2,2,2,2,2],"o2":null,"odd":[7,9],"cls":null},
 {"j":23,"n":25,"b":"K","s":"knots","mu":"2Z","ring":false,"mr":9},
 {"j":23,"n":26,"b":"C","s":"full","ring":false,"mu":"0","mw":"rule","mr":9,"gr":8.5,"gw":"str","r":0,"two":[4,2,2,2],"o2":null,"odd":[3,3],"cls":null},
@@ -1026,7 +1026,7 @@ const POINTS=[
 {"j":23,"n":28,"b":"C","s":"full","ring":false,"mu":"Z/2","mw":"ker","mr":8.5,"gr":8.5,"gw":"hnd","r":0,"two":[4,2,2,2,2,2,2,2,2,2,2,2,2],"o2":null,"odd":[3],"cls":null},
 {"j":23,"n":29,"b":"C","s":"full","ring":false,"mu":"2Z","mw":"rule","mr":9,"gr":8.5,"gw":"brk","r":2,"two":[2,2,2,2,2,2,2,2],"o2":null,"odd":[3],"cls":null},
 {"j":23,"n":30,"b":"C","s":"part","ring":false,"mu":"0","mw":"rule","mr":9,"gr":9,"gw":null,"r":0,"two":null,"o2":[32768],"odd":[3],"cls":null},
-{"j":23,"n":31,"b":"C","s":"part","ring":false,"mu":"2Z","mw":"rule","mr":9,"gr":9,"gw":null,"r":2,"two":null,"o2":[256],"odd":[],"cls":null,"cand":[[16,4,2,2],[8,8,2,2]]},
+{"j":23,"n":31,"b":"C","s":"full","ring":false,"mu":"2Z","mw":"rule","mr":9,"gr":8.5,"gw":"sth","r":2,"two":[8,8,2,2],"o2":null,"odd":[],"cls":null},
 {"j":23,"n":32,"b":"C","s":"part","ring":false,"mu":"0","mw":"rule","mr":9,"gr":9,"gw":null,"r":0,"two":null,"o2":[1073741824],"odd":[3],"cls":null},
 {"j":23,"n":33,"b":"C","s":"full","ring":false,"mu":"2Z","mw":"rule","mr":9,"gr":8.5,"gw":"sth","r":2,"two":[4,2,2,2,2,2,2,2,2],"o2":null,"odd":[3],"cls":null},
 {"j":23,"n":34,"b":"C","s":"full","ring":false,"mu":"0","mw":"rule","mr":9,"gr":8.5,"gw":"sth","r":0,"two":[8,4,4,2,2,2,2,2],"o2":null,"odd":[3],"cls":null},
@@ -1037,13 +1037,13 @@ const POINTS=[
 {"j":23,"n":39,"b":"B","s":"full","ring":false,"mu":"2Z","mw":"rule","mr":9,"gr":8.5,"gw":"sth","r":2,"two":[8,8,2,2],"o2":null,"odd":[3],"cls":null},
 {"j":23,"n":40,"b":"B","s":"full","ring":false,"mu":"Z/2","mw":"calc","mr":9,"gr":8.5,"gw":"str","r":0,"two":[16,16,16,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2],"o2":null,"odd":[],"cls":null},
 {"j":23,"n":41,"b":"B","s":"full","ring":false,"mu":"2Z","mw":"calc","mr":9,"gr":8.5,"gw":"str","r":2,"two":[2,2,2,2,2,2,2,2,2],"o2":null,"odd":[3],"cls":null},
-{"j":23,"n":42,"b":"B","s":"part","ring":false,"mu":"0","mw":"calc","mr":9,"gr":9,"gw":null,"r":0,"two":null,"o2":[256],"odd":[],"cls":null,"cand":[[4,4,2,2,2,2],[4,2,2,2,2,2,2]]},
+{"j":23,"n":42,"b":"B","s":"full","ring":false,"mu":"0","mw":"calc","mr":9,"gr":8.5,"gw":"str","r":0,"two":[4,2,2,2,2,2,2],"o2":null,"odd":[],"cls":null},
 {"j":23,"n":43,"b":"B","s":"full","ring":false,"mu":"2Z","mw":"calc","mr":9,"gr":8.5,"gw":"str","r":2,"two":[4],"o2":null,"odd":[],"cls":null},
 {"j":23,"n":44,"b":"B","s":"full","ring":false,"mu":"Z/2","mw":"ker","mr":8.5,"gr":8.5,"gw":"str","r":0,"two":[8,8,4,2,2,2,2,2],"o2":null,"odd":[],"cls":null},
-{"j":23,"n":45,"b":"B","s":"part","ring":false,"mu":"2Z","mw":"calc","mr":9,"gr":9,"gw":null,"r":2,"two":null,"o2":[128],"odd":[3],"cls":null,"cand":[[4,2,2,2,2,2],[2,2,2,2,2,2,2]]},
+{"j":23,"n":45,"b":"B","s":"full","ring":false,"mu":"2Z","mw":"calc","mr":9,"gr":8.5,"gw":"sth","r":2,"two":[2,2,2,2,2,2,2],"o2":null,"odd":[3],"cls":null},
 {"j":23,"n":46,"b":"B","s":"full","ring":false,"mu":"0","mw":"calc","mr":9,"gr":8.5,"gw":"str","r":0,"two":[8,4,2,2,2,2,2,2,2,2],"o2":null,"odd":[],"cls":null},
-{"j":23,"n":47,"b":"A","s":"part","ring":false,"mu":"2Z","mw":"ste","mr":9,"gr":9,"gw":null,"r":2,"two":null,"o2":[128],"odd":[3],"cls":null,"cand":[[16,4,2],[8,8,2]]},
-{"j":23,"n":48,"b":"A","s":"part","ring":false,"mu":"0","mw":"ste","mr":9,"gr":9,"gw":null,"r":0,"two":null,"o2":[262144],"odd":[],"cls":null,"cand":[[16,4,2,2,2,2,2,2,2,2,2,2,2,2],[8,8,2,2,2,2,2,2,2,2,2,2,2,2]]},
+{"j":23,"n":47,"b":"A","s":"full","ring":false,"mu":"2Z","mw":"ste","mr":9,"gr":8.5,"gw":"sth","r":2,"two":[8,8,2],"o2":null,"odd":[3],"cls":null},
+{"j":23,"n":48,"b":"A","s":"full","ring":false,"mu":"0","mw":"ste","mr":9,"gr":8.5,"gw":"sth","r":0,"two":[16,4,2,2,2,2,2,2,2,2,2,2,2,2],"o2":null,"odd":[],"cls":null},
 {"j":23,"n":49,"b":"A","s":"full","ring":false,"mu":"2Z","mw":"ste","mr":9,"gr":8.5,"gw":"sth","r":2,"two":[4,2,2,2,2,2],"o2":null,"odd":[],"cls":null},
 {"j":23,"n":50,"b":"A","s":"full","ring":false,"mu":"0","mw":"ste","mr":9,"gr":8.5,"gw":"str","r":0,"two":[4,2,2,2,2,2],"o2":null,"odd":[],"cls":null},
 {"j":23,"n":51,"b":"A","s":"full","ring":false,"mu":"2Z","mw":"ste","mr":9,"gr":8.5,"gw":"str","r":2,"two":[4,2,2],"o2":null,"odd":[3],"cls":null},
@@ -1055,30 +1055,30 @@ const POINTS=[
 {"j":24,"n":28,"b":"C","s":"full","ring":false,"mu":"0","mw":"even","mr":9,"gr":8,"gw":"x9s","r":0,"two":[2,2],"o2":null,"odd":[9],"cls":null},
 {"j":24,"n":29,"b":"C","s":"full","ring":false,"mu":"0","mw":"kth","mr":9,"gr":8.5,"gw":"hnd","r":0,"two":[8,4,4,2,2,2,2,2,2,2,2,2,2],"o2":null,"odd":[3,3,3,5],"cls":null},
 {"j":24,"n":30,"b":"C","s":"bnd","ring":false,"mu":"0","mw":"even","mr":9,"gr":9,"gw":null,"r":0,"two":null,"o2":[1024,2048],"odd":[],"cls":null},
-{"j":24,"n":31,"b":"C","s":"part","ring":false,"mu":"0","mw":"kth","mr":9,"gr":9,"gw":null,"r":0,"two":null,"o2":[8192],"odd":[3,5,7,9],"cls":null},
+{"j":24,"n":31,"b":"C","s":"full","ring":false,"mu":"0","mw":"kth","mr":9,"gr":8.5,"gw":"sth","r":0,"two":[8,8,4,2,2,2,2,2],"o2":null,"odd":[3,5,7,9],"cls":null},
 {"j":24,"n":32,"b":"C","s":"full","ring":false,"mu":"0","mw":"even","mr":9,"gr":8.5,"gw":"str","r":0,"two":[4,2,2,2,2,2,2,2,2],"o2":null,"odd":[],"cls":null},
-{"j":24,"n":33,"b":"C","s":"part","ring":false,"mu":"0","mw":"kth","mr":9,"gr":9,"gw":null,"r":0,"two":null,"o2":[549755813888],"odd":[3,3,5,7,25],"cls":null},
-{"j":24,"n":34,"b":"C","s":"part","ring":false,"mu":"0","mw":"even","mr":9,"gr":9,"gw":null,"r":0,"two":null,"o2":[4096],"odd":[],"cls":null},
+{"j":24,"n":33,"b":"C","s":"full","ring":false,"mu":"0","mw":"kth","mr":9,"gr":8.5,"gw":"khs","r":0,"two":[16,8,8,8,8,8,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2],"o2":null,"odd":[3,3,5,7,25],"cls":null},
+{"j":24,"n":34,"b":"C","s":"full","ring":false,"mu":"0","mw":"even","mr":9,"gr":8.5,"gw":"sth","r":0,"two":[8,4,4,2,2,2,2,2],"o2":null,"odd":[],"cls":null},
 {"j":24,"n":35,"b":"C","s":"full","ring":false,"mu":"0","mw":"kth","mr":9,"gr":8.5,"gw":"sth","r":0,"two":[128,4,4,2,2,2],"o2":null,"odd":[3,11,27],"cls":null},
 {"j":24,"n":36,"b":"C","s":"full","ring":false,"mu":"0","mw":"even","mr":9,"gr":8.5,"gw":"str","r":0,"two":[4,2],"o2":null,"odd":[],"cls":null},
-{"j":24,"n":37,"b":"C","s":"part","ring":false,"mu":"0","mw":"kth","mr":9,"gr":9,"gw":null,"r":0,"two":null,"o2":[262144],"odd":[3,3,5,25,27,27],"cls":null},
-{"j":24,"n":38,"b":"B","s":"part","ring":false,"mu":"0","mw":"even","mr":9,"gr":9,"gw":null,"r":0,"two":null,"o2":[2048],"odd":[],"cls":null},
+{"j":24,"n":37,"b":"C","s":"full","ring":false,"mu":"0","mw":"kth","mr":9,"gr":8.5,"gw":"ktp","r":0,"two":[128,8,8,2,2,2,2,2],"o2":null,"odd":[3,3,5,25,27,27],"cls":null},
+{"j":24,"n":38,"b":"B","s":"full","ring":false,"mu":"0","mw":"even","mr":9,"gr":8.5,"gw":"sth","r":0,"two":[4,2,2,2,2,2,2,2,2,2],"o2":null,"odd":[],"cls":null},
 {"j":24,"n":39,"b":"B","s":"part","ring":false,"mu":"0","mw":"kth","mr":9,"gr":9,"gw":null,"r":0,"two":null,"o2":[4194304],"odd":[3,13,27],"cls":null},
 {"j":24,"n":40,"b":"B","s":"full","ring":false,"mu":"0","mw":"even","mr":9,"gr":8.5,"gw":"str","r":0,"two":[2,2,2,2,2,2,2,2,2,2],"o2":null,"odd":[],"cls":null},
-{"j":24,"n":41,"b":"B","s":"part","ring":false,"mu":"0","mw":"kth","mr":9,"gr":9,"gw":null,"r":0,"two":null,"o2":[549755813888],"odd":[3,5,7,9],"cls":null},
+{"j":24,"n":41,"b":"B","s":"full","ring":false,"mu":"0","mw":"kth","mr":9,"gr":8.5,"gw":"khq","r":0,"two":[32,32,16,8,8,8,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2],"o2":null,"odd":[3,5,7,9],"cls":null},
 {"j":24,"n":42,"b":"B","s":"bnd","ring":false,"mu":"0","mw":"even","mr":9,"gr":9,"gw":null,"r":0,"two":null,"o2":[4096,8192],"odd":[],"cls":null},
 {"j":24,"n":43,"b":"B","s":"full","ring":false,"mu":"0","mw":"kth","mr":9,"gr":8.5,"gw":"kth","r":0,"two":[64,4,2,2,2],"o2":null,"odd":[3,5,27],"cls":null},
 {"j":24,"n":44,"b":"B","s":"full","ring":false,"mu":"0","mw":"even","mr":9,"gr":9,"gw":null,"r":0,"two":[2],"o2":null,"odd":[],"cls":null},
 {"j":24,"n":45,"b":"B","s":"bnd","ring":false,"mu":"0","mw":"kth","mr":9,"gr":9,"gw":null,"r":0,"two":null,"o2":[2097152,4194304],"odd":[3,9],"cls":null},
-{"j":24,"n":46,"b":"B","s":"part","ring":false,"mu":"0","mw":"even","mr":9,"gr":9,"gw":null,"r":0,"two":null,"o2":[1024],"odd":[],"cls":null,"cand":[[4,2,2,2,2,2,2,2,2],[2,2,2,2,2,2,2,2,2,2]]},
+{"j":24,"n":46,"b":"B","s":"full","ring":false,"mu":"0","mw":"even","mr":9,"gr":8.5,"gw":"sth","r":0,"two":[2,2,2,2,2,2,2,2,2,2],"o2":null,"odd":[],"cls":null},
 {"j":24,"n":47,"b":"B","s":"full","ring":false,"mu":"0","mw":"kth","mr":9,"gr":8.5,"gw":"kth","r":0,"two":[16,8,2,2,2,2,2,2],"o2":null,"odd":[5,7,27],"cls":null},
 {"j":24,"n":48,"b":"B","s":"full","ring":false,"mu":"0","mw":"even","mr":9,"gr":8.5,"gw":"str","r":0,"two":[4,2,2,2,2,2,2,2,2],"o2":null,"odd":[],"cls":null},
-{"j":24,"n":49,"b":"A","s":"part","ring":false,"mu":"0","mw":"kth","mr":9,"gr":9,"gw":null,"r":0,"two":null,"o2":[2147483648],"odd":[3,3,9],"cls":null},
-{"j":24,"n":50,"b":"A","s":"part","ring":false,"mu":"0","mw":"even","mr":9,"gr":9,"gw":null,"r":0,"two":null,"o2":[256],"odd":[],"cls":null,"cand":[[8,4,2,2,2],[4,4,4,2,2],[4,4,2,2,2,2]]},
+{"j":24,"n":49,"b":"A","s":"full","ring":false,"mu":"0","mw":"kth","mr":9,"gr":8.5,"gw":"khd","r":0,"two":[32,16,8,8,8,8,2,2,2,2,2,2,2,2,2,2],"o2":null,"odd":[3,3,9],"cls":null},
+{"j":24,"n":50,"b":"A","s":"full","ring":false,"mu":"0","mw":"even","mr":9,"gr":8.5,"gw":"sth","r":0,"two":[4,4,2,2,2,2],"o2":null,"odd":[],"cls":null},
 {"j":24,"n":51,"b":"A","s":"full","ring":false,"mu":"0","mw":"kth","mr":9,"gr":8.5,"gw":"kth","r":0,"two":[128,2,2,2,2],"o2":null,"odd":[3,5],"cls":null},
 {"j":24,"n":52,"b":"A","s":"full","ring":false,"mu":"0","mw":"even","mr":9,"gr":8.5,"gw":"str","r":0,"two":[2,2,2,2],"o2":null,"odd":[],"cls":null},
-{"j":24,"n":53,"b":"A","s":"part","ring":false,"mu":"0","mw":"kth","mr":9,"gr":9,"gw":null,"r":0,"two":null,"o2":[262144],"odd":[3,5,9],"cls":null},
-{"j":24,"n":54,"b":"A","s":"part","ring":false,"mu":"0","mw":"even","mr":9,"gr":9,"gw":null,"r":0,"two":null,"o2":[1024],"odd":[],"cls":null}
+{"j":24,"n":53,"b":"A","s":"full","ring":false,"mu":"0","mw":"kth","mr":9,"gr":8.5,"gw":"ktp","r":0,"two":[64,8,8,2,2,2,2,2,2],"o2":null,"odd":[3,5,9],"cls":null},
+{"j":24,"n":54,"b":"A","s":"full","ring":false,"mu":"0","mw":"even","mr":9,"gr":8.5,"gw":"sth","r":0,"two":[2,2,2,2,2,2,2,2,2,2],"o2":null,"odd":[],"cls":null}
 ];
 const MAPS={
 "1,4":{"z":1},
@@ -1848,26 +1848,26 @@ const MAPS={
 "21,43":{"az":"Z","t":[0,[2,2,8]],"e":{"r":0,"k":2,"K":[2],"I":[8,2,2],"i":32,"co":1,"st":1},"d":{"N":64,"L":2}},
 "21,44":{"az":1,"t":[1,[2,2,2,2,2,2]],"e":{"r":1,"k":48,"K":null,"I":[2,2,2,2,2],"i":null,"co":88,"G":null,"st":1},"d":{"N":1536,"L":48}},
 "21,45":{"az":"Z","t":[0,[2,2,2,2,2,4,4,8,8,8]],"e":{"r":0,"k":1,"K":[],"I":[8,4,4,4,2,2,2],"i":4096,"co":64,"st":1},"d":{"N":4096,"L":1}},
-"21,46":{"az":1,"t":[1,[2,8]],"e":{"r":1,"k":384,"K":null,"I":[8,2],"i":null,"co":11,"G":null,"st":1},"b":{"r":1,"I":null,"i":null,"co":16,"h":0,"m":0,"pe":4},"d":{"N":6144,"L":384}},
+"21,46":{"az":1,"t":[1,[2,8]],"e":{"r":1,"k":384,"K":null,"I":[8,2],"i":null,"co":11,"G":null,"st":1},"b":{"r":1,"I":[8,8,2,3],"i":null,"co":16,"h":0,"m":0,"pe":4},"d":{"N":6144,"L":384}},
 "21,47":{"az":"Z","t":[0,[2,8,8]],"e":{"r":0,"k":16,"K":[2,2,2,2],"I":[8,2,2],"i":32,"co":4,"st":1},"b":{"r":0,"I":[8,2,2,2,2,2,2],"i":512,"co":1,"h":0,"m":0,"pe":1},"d":{"N":512,"L":16}},
 "21,48":{"az":1,"t":[1,[2,2,2]],"e":{"r":1,"k":64,"K":null,"I":[2,2],"i":null,"co":264,"G":null,"st":1},"b":{"r":1,"I":null,"i":null,"co":16,"h":0,"m":0,"pe":4},"d":{"N":256,"L":64}},
 "21,49":{"az":"Z","t":[0,[2,2,2,2,2,4,4,16]],"e":{"r":0,"k":2,"K":[2],"I":null,"i":128,"co":64,"st":1},"b":{"r":0,"I":[4,2,2,2,2],"i":64,"co":4,"h":0,"m":0,"pe":2},"d":{"N":256,"L":2}},
 "21,50":{"az":1,"t":[1,[2]],"e":{"r":1,"k":24,"K":null,"I":[2],"i":null,"co":66,"G":null},"b":{"r":1,"I":null,"i":null,"co":2,"h":0,"m":0,"pe":4},"d":{"N":48,"L":24}},
 "21,51":{"az":"Z","t":[0,[2,2,2]],"e":{"r":0,"k":8,"K":null,"I":[2,2],"i":4,"co":2,"st":1},"b":{"r":0,"I":null,"i":16,"co":2,"h":0,"m":0,"pe":1},"d":{"N":32,"L":8}},
 "21,52":{"az":1,"t":[1,[2,2,2,2,2,2,2]],"e":{"r":1,"k":96,"K":null,"I":[2,2,2,2,2],"i":null,"co":352,"G":null,"st":1},"b":{"r":1,"I":[2,2,2,2,2,3],"i":null,"co":32,"h":0,"m":0,"pe":4},"d":{"N":3072,"L":96}},
-"21,53":{"az":"Z","t":[0,null],"to":4194304,"e":{"r":0,"k":1,"K":[],"I":[8,8,8,4,2,2,2,2],"i":32768,"co":128,"st":1},"b":{"r":0,"I":[8,4,4,2,2,2,2,2],"i":4096,"co":8,"h":0,"m":0,"pe":2},"d":{"N":32768,"L":1}},
+"21,53":{"az":"Z","t":[0,[2,2,2,2,2,4,8,8,8,8,8]],"e":{"r":0,"k":1,"K":[],"I":[8,8,8,4,2,2,2,2],"i":32768,"co":128,"st":1},"b":{"r":0,"I":[8,4,4,2,2,2,2,2],"i":4096,"co":8,"h":0,"m":0,"pe":2},"d":{"N":32768,"L":1}},
 "21,54":{"az":1,"t":[1,[2,2,8]],"e":{"r":1,"k":128,"K":null,"I":[8,2,2],"i":null,"co":33,"G":null,"st":1},"d":{"N":4096,"L":128}},
 "22,45":{"az":1,"t":[0,[2,2,2,2,2,2,2,2,2,2,2]],"e":{"r":0,"k":48,"K":[8,2,3],"I":[2,2,2,2,2,2,2,2,2],"i":512,"co":4,"G":null,"st":1},"d":{"N":24576,"L":48}},
 "22,46":{"az":1,"t":[0,[2,2,2,2,2,2,2,2,5,8,8,16,27]],"e":{"r":0,"k":1,"K":[],"I":[16,8,2,2,2,2,2,27,5],"i":552960,"co":64,"G":[2],"st":1},"d":{"N":552960,"L":1}},
 "22,47":{"az":1,"t":[0,[2,2,2,2,2]],"e":{"r":0,"k":32,"K":[2,2,2,2,2],"I":[2,2,2,2,2],"i":32,"co":1,"G":[2,2,2,2,2,2],"st":1},"d":{"N":1024,"L":32}},
-"22,48":{"az":1,"t":[0,[2,2,2,2,3,4,8]],"e":{"r":0,"k":8,"K":null,"I":[8,4,2,2,2,2,3],"i":1536,"co":1,"G":null,"st":1},"b":{"r":0,"I":null,"i":12288,"co":1,"h":0,"m":0,"pe":1},"d":{"N":12288,"L":8}},
+"22,48":{"az":1,"t":[0,[2,2,2,2,3,4,8]],"e":{"r":0,"k":8,"K":null,"I":[8,4,2,2,2,2,3],"i":1536,"co":1,"G":null,"st":1},"b":{"r":0,"I":[8,8,2,2,2,2,2,2,3],"i":12288,"co":1,"h":0,"m":0,"pe":1},"d":{"N":12288,"L":8}},
 "22,49":{"az":1,"t":[0,[2,2,2,3,4,4]],"e":{"r":0,"k":256,"K":null,"I":null,"i":32,"co":12,"G":null,"st":1},"b":{"r":0,"I":null,"i":32,"co":256,"h":0,"m":0,"pe":4},"d":{"N":8192,"L":256}},
 "22,50":{"az":1,"t":[0,[2,2,2,2,2,3,16,32]],"e":{"r":0,"k":1,"K":[],"I":[16,2,2,2,3],"i":384,"co":128,"G":[2],"st":1},"b":{"r":0,"I":null,"i":96,"co":4,"h":0,"m":0,"pe":2},"d":{"N":384,"L":1}},
 "22,51":{"az":1,"t":[0,[2]],"e":{"r":0,"k":8,"K":[2,2,2],"I":[2],"i":2,"co":1,"G":[2,2,2,2],"st":1},"b":{"r":0,"I":[2,2,2],"i":8,"co":2,"h":0,"m":0,"pe":4},"d":{"N":16,"L":8}},
 "22,52":{"az":1,"t":[0,[2,2,2,2,2,3,3,5,32]],"e":{"r":0,"k":2,"K":[2],"I":null,"i":23040,"co":2,"G":null,"st":1},"b":{"r":0,"I":null,"i":23040,"co":2,"h":0,"m":0,"pe":1},"d":{"N":46080,"L":2}},
-"22,53":{"az":1,"t":[0,[2,2,2,2,2,2,2,2,2,2,2,2]],"e":{"r":0,"k":8,"K":[8],"I":[2,2,2,2,2,2,2,2,2,2],"i":1024,"co":4,"G":null,"st":1},"b":{"r":0,"I":null,"i":512,"co":16,"h":0,"m":0,"pe":4},"d":{"N":8192,"L":8}},
+"22,53":{"az":1,"t":[0,[2,2,2,2,2,2,2,2,2,2,2,2]],"e":{"r":0,"k":8,"K":[8],"I":[2,2,2,2,2,2,2,2,2,2],"i":1024,"co":4,"G":null,"st":1},"b":{"r":0,"I":[2,2,2,2,2,2,2,2,2],"i":512,"co":16,"h":0,"m":0,"pe":4},"d":{"N":8192,"L":8}},
 "22,54":{"az":1,"t":[0,[2,2,2,2,2,2,2,2,2,7,8,8,9,64]],"e":{"r":0,"k":1,"K":[],"I":[64,8,2,2,2,2,2,2,9,7],"i":2064384,"co":64,"G":[2],"st":1},"d":{"N":2064384,"L":1}},
-"23,47":{"az":"Z","t":[1,null],"to":6144,"e":{"r":1,"k":1,"K":[],"I":null,"i":null,"co":16},"d":{"N":384,"L":1}},
+"23,47":{"az":"Z","t":[1,[2,2,3,8,8,8]],"e":{"r":1,"k":1,"K":[],"I":[8,8,2,3],"i":null,"co":16,"st":1},"d":{"N":384,"L":1}},
 "23,48":{"az":1,"t":[0,[2,2,2,2,2,2,8]],"e":{"r":0,"k":256,"K":null,"I":[8,2,2,2,2,2,2],"i":512,"co":1,"G":null,"st":1},"d":{"N":131072,"L":256}},
 "23,49":{"az":"Z","t":[1,[2,2,2,2,16]],"e":{"r":1,"k":8,"K":null,"I":null,"i":null,"co":16,"st":1},"d":{"N":128,"L":8}},
 "23,50":{"az":1,"t":[0,[2,2,2,4,8]],"e":{"r":0,"k":1,"K":[],"I":[4,2,2,2,2],"i":64,"co":4,"G":[2],"st":1},"d":{"N":64,"L":1}},
@@ -1875,12 +1875,12 @@ const MAPS={
 "23,52":{"az":1,"t":[0,[2,4,4]],"e":{"r":0,"k":32,"K":null,"I":null,"i":16,"co":2,"G":null,"st":1},"d":{"N":512,"L":32}},
 "23,53":{"az":"Z","t":[1,[2,2,2,2,2,2,3,16]],"e":{"r":1,"k":2,"K":[2],"I":[2,2,2,2,2,3],"i":null,"co":32,"st":1},"d":{"N":192,"L":2}},
 "23,54":{"az":1,"t":[0,[2,2,2,2,4,8,8,8]],"e":{"r":0,"k":2,"K":[2],"I":[8,4,4,2,2,2,2,2],"i":4096,"co":8,"G":[2,2],"st":1},"d":{"N":8192,"L":2}},
-"24,49":{"az":1,"t":[0,[2,2,2,2,2,2,3,8,8]],"e":{"r":0,"k":7077888,"K":null,"I":null,"i":12288,"co":1,"G":null,"st":1},"d":{"N":86973087744,"L":7077888}},
+"24,49":{"az":1,"t":[0,[2,2,2,2,2,2,3,8,8]],"e":{"r":0,"k":7077888,"K":null,"I":[8,8,2,2,2,2,2,2,3],"i":12288,"co":1,"G":null,"st":1},"d":{"N":86973087744,"L":7077888}},
 "24,50":{"az":1,"t":[0,[2,2,2,4,4,64]],"e":{"r":0,"k":4,"K":null,"I":null,"i":32,"co":256,"G":null,"st":1},"d":{"N":128,"L":4}},
 "24,51":{"az":1,"t":[0,[2,2,2,3,16]],"e":{"r":0,"k":160,"K":null,"I":null,"i":96,"co":4,"G":null,"st":1},"d":{"N":15360,"L":160}},
 "24,52":{"az":1,"t":[0,[2,2,2,2]],"e":{"r":0,"k":1,"K":[],"I":[2,2,2],"i":8,"co":2,"G":[2],"st":1},"d":{"N":8,"L":1}},
 "24,53":{"az":1,"t":[0,[2,2,2,2,2,3,3,5,32]],"e":{"r":0,"k":768,"K":null,"I":null,"i":23040,"co":2,"G":null,"st":1},"d":{"N":17694720,"L":768}},
-"24,54":{"az":1,"t":[0,null],"to":8192,"e":{"r":0,"k":1,"K":[],"I":null,"i":512,"co":16,"G":null},"d":{"N":512,"L":1}}
+"24,54":{"az":1,"t":[0,[2,2,2,2,2,2,2,2,2,16]],"e":{"r":0,"k":1,"K":[],"I":[2,2,2,2,2,2,2,2,2],"i":512,"co":16,"G":[2],"st":1},"d":{"N":512,"L":1}}
 };
 // The "Maps" part of the panel (Claude, 2026-12-29).  Needs MAPS (maps.json) and the helpers of the page, passed as h.
 const mapsPart=(q,h)=>{
@@ -2003,8 +2003,12 @@ function why(q){
  if(q.gw=='str'||q.gw=='x9s')o.push(`<span class="low">Why under 9:</span> the splitting of the 2-part comes from one program, which lists every group that fits the spectral sequence. It was tested on ${I('j')} = 13 to 16, but there is no second derivation yet.`);
  if(q.gw=='sth')o.push(`<span class="low">Why under 9:</span> the splitting of the 2-part comes from one program, which lists every group that fits the spectral sequence, together with one argument by hand. There is no second derivation yet.`);
  if(q.gw=='kth')o.push(`<span class="low">Why under 9:</span> one program lists every group that fits the spectral sequence, and an argument by hand with a map to K-theory leaves one of them. The same argument picks the right group at two points that were already known, but there is no second derivation yet.`);
+ if(q.gw=='ktp')o.push(`<span class="low">Why under 9:</span> one program lists every group that fits the spectral sequence. Exact values of the map to K-theory, worked out by hand, leave one of them. There is no second derivation yet.`);
+ if(q.gw=='khd')o.push(`<span class="low">Why under 9:</span> the last page of the spectral sequence comes from one program. All extensions are worked out by hand, with exact values of the map to K-theory, two Toda brackets and a power operation. There is no second derivation yet.`);
+ if(q.gw=='khq')o.push(`<span class="low">Why under 9:</span> the last page of the spectral sequence comes from one program. All extensions are worked out by hand, with exact values of the map to K-theory and a projection that sends a 12-cell to the bottom cell. There is no second derivation yet.`);
+ if(q.gw=='khs')o.push(`<span class="low">Why under 9:</span> the last page of the spectral sequence comes from one program. All extensions are worked out by hand, with maps to the homotopy groups of ${I('S')}<sup>6</sup> and ${I('S')}<sup>7</sup>, a map to K-theory and a product with ${I('ν')}. No program test separates this group from the two others that were possible before, and there is no second derivation yet.`);
  if(q.gw=='tmf')o.push(`<span class="low">Why under 9:</span> one program lists every group that fits the spectral sequence, and it leaves two. An argument by hand with a map to topological modular forms excludes one of them. That argument is safe, but there is no second derivation of the list.`);
- if(q.gw=='brk')o.push(`<span class="low">Why under 9:</span> one program leaves two groups, and an argument by hand with a Toda bracket decides between them. One step uses a filtration estimate that has not been tested on a known case.`);
+ if(q.gw=='brk')o.push(`<span class="low">Why under 9:</span> one program leaves two groups, and an argument by hand with a Toda bracket decides between them. One step uses a rule for stable homotopy groups in an unstable group, without a separate proof.`);
  if(q.gw=='hnd'||q.gw=='x9h')o.push(`<span class="low">Why under 9:</span> the splitting of the 2-part comes from an argument by hand from the homotopy groups of ${I('S')}<sup>3</sup> and ${I('S')}<sup>7</sup>. It uses some suspension maps that are inferred, not published. A program confirms only that the group is in its list of possible groups.`);
  if(q.gw=='split')o.push(`For ${I('j')} = 13 to 16 many splittings into summands were settled by hand. A second check agrees with them.`);
  if(q.s=='bnd')o.push('Some differentials of the spectral sequence are still open, so the order of the 2-part is only known to be one of these powers of 2.');

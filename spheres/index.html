@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <title>Homotopy groups of spheres</title>
-<meta name="claude:search" content="Interactive table of the unstable homotopy groups of spheres through stem 61, with Toda's generators, suspension, Hopf invariants, Whitehead products and compositions">
+<meta name="claude:search" content="Interactive table of the unstable homotopy groups of spheres through stem 70, with Toda's generators, suspension, Hopf invariants, Whitehead products and compositions">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.css">
 <script src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.js"></script>
@@ -23,6 +23,7 @@ h1{font-size:24px;line-height:1.2;margin:0;font-weight:650}
 .key i{width:20px;height:20px;border-radius:3px;border:1px solid var(--rule)}
 .unk{background:var(--unk)}.pub{background:var(--card)}.pre{background:var(--pre)}.inf{background:var(--inf)}.inf.mid{background:var(--mid)}.inf.low{background:var(--low)}.inf.opn{background:repeating-linear-gradient(135deg,var(--inf) 0 7px,var(--unk) 7px 14px)}
 button{font:inherit;color:var(--ink);background:var(--card);border:1px solid var(--rule);border-radius:6px;min-height:44px;padding:6px 14px;cursor:pointer}
+select{font:inherit;color:var(--ink);background:var(--card);border:1px solid var(--rule);border-radius:6px;min-height:32px;padding:2px 6px;max-width:100%}select:disabled{opacity:.5}
 button[aria-pressed=true]{background:var(--acc);color:var(--bg);border-color:var(--acc)}
 :focus-visible{outline:3px solid var(--acc);outline-offset:1px}
 .seg{display:inline-flex}.seg button:first-child{border-radius:6px 0 0 6px}.seg button:last-child{border-radius:0 6px 6px 0;border-left:0}
@@ -36,16 +37,19 @@ button[aria-pressed=true]{background:var(--acc);color:var(--bg);border-color:var
 #grid td{height:44px;min-width:58px;padding:2px 6px;text-align:center;white-space:nowrap;border-right:1px solid var(--rule);border-bottom:1px solid var(--rule);cursor:pointer}
 #grid td.con{position:relative}
 #grid td.con::after{content:'!';position:absolute;top:0;right:4px;color:var(--red);font-size:16px;line-height:1.1;font-weight:800}
+#grid .xs{display:block;font-size:11px;font-style:italic;line-height:1.2}
 .bang{color:var(--red);font-weight:800;font-size:18px;line-height:1}
 .tag.con{border-color:var(--red);color:var(--red);font-weight:600}
 #grid td.none{cursor:default;color:var(--mut)}
 #grid td.edge{border-left:3px solid var(--mut)}
+#grid td.nil{color:var(--mut);opacity:.55}
 #grid td:hover{box-shadow:inset 0 0 0 2px var(--mut)}
 #grid td.sel{box-shadow:inset 0 0 0 3px var(--acc)}
 #grid td.sel2{box-shadow:inset 0 0 0 3px var(--ink)}
 #grid td:focus-visible{outline-offset:-3px}
 #grid td.life{box-shadow:inset 0 -6px 0 var(--acc)}#grid td.life.sel{box-shadow:inset 0 0 0 3px var(--acc),inset 0 -8px 0 var(--acc)}
 #grid.pair td:not(.can):not(.sel){opacity:.22}
+#grid td.wait{outline:3px dashed var(--acc);outline-offset:-4px}code{font-size:.9em;overflow-wrap:anywhere}
 #grid.pair td.can{background:var(--hit)}
 #panel{border:1px solid var(--rule);border-radius:6px;background:var(--card);padding:14px 18px;overflow:auto}
 .flow{columns:320px;column-gap:32px}.flow>:first-child,.flow h3:first-child{margin-top:0}.flow li,.flow table,.flow .tag{break-inside:avoid}.flow h3,.flow h3+p{break-after:avoid;break-inside:avoid}.flow .wide{column-span:all;margin:10px 0}#why ul{columns:380px;column-gap:32px}
@@ -69,7 +73,8 @@ ul{padding-left:20px;margin:4px 0}li{margin:4px 0;overflow-wrap:anywhere}
 .brief{grid-column:1/-1;border:1px solid var(--rule);border-radius:6px;background:var(--card);padding:4px 16px}.brief ul{columns:52ch;column-gap:40px;padding-left:18px;margin:10px 0}.brief li{break-inside:avoid;margin:0 0 8px}
 .notes .inner{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,270px),1fr));gap:10px 16px;padding:0 14px 14px;align-items:start}
 .notes details,.notes .inner{min-width:0}.notes .inner{grid-template-columns:repeat(auto-fill,minmax(min(100%,270px),1fr))}.notes .wide{padding:0 16px 14px}.gscroll{overflow:auto;max-height:70vh;border:1px solid var(--rule);border-radius:6px}#gt{border-collapse:collapse;width:100%;min-width:820px}.gscroll{position:relative}#gt th,#gt td{text-align:left;padding:5px 10px;border-bottom:1px solid var(--rule);vertical-align:top}#gt thead th{position:sticky;top:0;background:var(--card);z-index:1}#gt .katex{white-space:nowrap}.go{min-height:32px;padding:2px 10px}
-#gq{font:inherit;color:var(--ink);background:var(--bg);border:1px solid var(--rule);border-radius:6px;padding:8px 10px;min-height:44px}
+#opt td{white-space:normal}#opt{border-collapse:collapse;width:100%;min-width:760px}#cvt,#rdt{border-collapse:collapse;width:100%;min-width:980px}.lt th,.lt td{text-align:left;padding:6px 10px;border-bottom:1px solid var(--rule);vertical-align:top}.lt thead th{position:sticky;top:0;background:var(--card);z-index:1}.lt .katex{white-space:nowrap}.lt td.nw{white-space:nowrap}.lt tr.gh th{background:var(--bg);font-weight:600}.lt tr.at td{box-shadow:inset 0 2px 0 var(--acc),inset 0 -2px 0 var(--acc)}
+#rq,#gq{font:inherit;color:var(--ink);background:var(--bg);border:1px solid var(--rule);border-radius:6px;padding:8px 10px;min-height:44px}
 .notes dt{font-weight:600;break-after:avoid}.notes dd{margin:0 0 8px;break-inside:avoid}
 .notes details{border:1px solid var(--rule);border-radius:6px;background:var(--card)}
 .notes details[open]{grid-column:1/-1}
@@ -89,6 +94,7 @@ ul{padding-left:20px;margin:4px 0}li{margin:4px 0;overflow-wrap:anywhere}
  #panel{position:fixed;left:0;right:0;bottom:0;height:auto;min-height:0;max-height:48vh;border-radius:12px 12px 0 0;z-index:5;padding:12px 16px 20px}
 }
 #panel .acts button{padding:6px 11px;font-size:15px}#panel button.gl{min-height:25px;padding:0 7px;line-height:1.3;border-color:var(--rule)}#panel button.gl[aria-pressed=true]{background:var(--hit);color:var(--ink);border-color:var(--acc)}
+#panel .split{display:flex;flex-wrap:wrap;gap:4px 16px;margin-top:8px}.split div{display:flex;gap:10px;align-items:baseline;max-width:100%}.split b{font-size:13px;font-weight:600;color:var(--mut,inherit);white-space:nowrap}.split div>span{padding:2px 6px}.split+p.small{margin-top:0!important}
 #life{border-left:4px solid var(--acc);padding-left:12px;margin:8px 0 12px;break-inside:avoid}#life:empty{display:none}#panel #life h3{margin-top:0}#panel #life td{white-space:normal}
 .strip{break-inside:avoid;margin:4px 0 4px;font-size:14px}.strip>div{display:flex;gap:2px;margin-bottom:4px}.strip .seg2{flex:1 1 0;min-width:86px;padding:3px 8px;border-radius:3px;overflow-wrap:anywhere}.strip .seg2 b{font-weight:600;font-size:13px;margin-right:6px}.strip .new{border-left:4px solid var(--acc)}.strip .die{border-right:4px solid var(--red)}
 #panel table.stab td,#panel table.stab th{white-space:normal!important}
@@ -100,15 +106,17 @@ ul{padding-left:20px;margin:4px 0}li{margin:4px 0;overflow-wrap:anywhere}
 <p class="sub">Point at a group to read about it. Click to keep it open, then pick a second group to see products, or a generator to follow it from sphere to sphere.</p></div>
 <div class="bar">
  <span class="seg" role="group" aria-label="Rows of the table"><button id="mS" aria-pressed="true">Rows: stem i − j</button><button id="mI" aria-pressed="false">Rows: i</button></span>
+ <span class="seg" role="group" aria-label="Part of each group shown"><button data-part="" aria-pressed="true">Whole group</button><button data-part="j" aria-pressed="false">Image of J</button><button data-part="r" aria-pressed="false">The rest</button></span>
  <span class="key"><i class="pub"></i>Published</span>
  <span class="key"><i class="pre"></i>Preprint</span>
- <span class="key">Claude’s inference, unchecked, rated <i class="inf"></i>9 or more <i class="inf mid"></i>8.5 <i class="inf low"></i>8 or less</span>
+ <span class="key" id="shk" style="flex-wrap:wrap">Claude’s inference, unchecked, <label><select id="shs" aria-label="What the amber shades show"><option value="">rated</option><option value="o">methods behind the order</option><option value="t">arguments for the structure</option></select></label> <i class="inf"></i><span>9 or more</span> <i class="inf mid"></i><span>8.5</span> <i class="inf low"></i><span>8 or less</span></span>
  <span class="key"><i class="inf opn"></i>⟨2⁸⟩: only its order known</span>
+ <span class="key"><i class="inf low"></i><span>⟨2⁸⟩ over <i style="all:unset;font-style:italic">32+2³ ?</i>: order found, structure only expected</span></span>
  <span class="key"><i class="unk"></i>⟨?⟩: 2-part not known</span>
  <span class="key"><b class="bang">!</b>Contested, not settled</span>
  <span class="key">24+2² means ℤ/24 ⊕ (ℤ/2)²; thick line: stable from here</span>
 </div>
-<p class="site-note"><b>Amber entries are not checked by a person.</b> Their details give a confidence rating out of 10 where there is one. Still being revised; copy installed on 30 December 2026.</p>
+<p class="site-note"><b>Amber entries are not checked by a person.</b> Their details give a confidence rating out of 10 where there is one. Still being revised; copy installed on 31 December 2026.</p>
 <div class="fig">
  <div id="wrap" tabindex="-1"><table id="grid"><tbody><tr><td class="none">Loading the table…</td></tr></tbody></table></div>
  <aside id="panel" aria-live="polite"></aside>
@@ -117,22 +125,24 @@ ul{padding-left:20px;margin:4px 0}li{margin:4px 0;overflow-wrap:anywhere}
 <div class="notes">
 <section class="brief">
 <ul>
-<li><b>What is here.</b> Stems 0 to 61 on S² to S⁶³. Every group is filled in up to stem 51. In stems 52 to 61, 186 of the 2-parts are still open. Generators have names up to stem 32.</li>
+<li><b>What is here.</b> Stems 0 to 70 on S² to S⁷². Every group is filled in up to stem 51. In stems 52 to 61, 162 of the 2-parts are still open. Stems 62 to 70 are filled in only on high spheres, from S⁴⁷ in stem 62 to S⁵⁵ in stem 70. Generators have Toda’s names up to stem 32, names from Baer’s chart and the larger one in stems 34 to 61, and names of the odd torsion up to stem 61.</li>
 <li><b>Colours.</b> Plain is printed in a published paper, violet only in a preprint or unpublished notes, amber is Claude’s inference, which no person has checked. The darker the amber, the less sure: 9 or more out of 10, then 8.5, then 8 or less. Stripes mean only the order is known, grey that no useful bound is.</li>
-<li><b>Red mark.</b> A paper or preprint states something else, and no later source found here decides. The details say who and what.</li>
+<li><b>Red mark.</b> A paper or preprint states something else, and no later source found here decides. The details say who, what, and who is likelier right. All of them are compared in “The red marks” below.</li>
 <li><b>The strip under a group.</b> “From” is what suspends from the sphere below. “New” is the rest, the cokernel of E, which is also the image of H. “0 on” the next sphere is the kernel of E, which is also the image of P.</li>
-<li><b>The life of a generator.</b> Press its name in the details. You see where it is born, what it becomes on each sphere and where it dies, and blue bars mark those spheres. Of 1,749 generators, 1,226 are followed the whole way.</li>
-<li><b>Weakest points.</b> Stems 52 to 61, where Baer’s chart may be missing classes on low spheres, and anything in a darker amber.</li>
+<li><b>Image of J.</b> The switch above the table shows only the regular part of each group, which repeats every 8 stems, or only the rest. In these two views the colour rates the splitting, and a question mark means not known.</li>
+<li><b>How much stands behind a group.</b> The details of an inferred group count the separate arguments for its order and its structure. The menu beside the amber shades colours the table by these counts. 115 structures have no argument that excludes the others, 101 of them in stems 62 to 70. For these the table gives the order as the result, with the expected structure in small italics and a question mark. As a check, Claude went through the arguments again for 40 random structures out of 599 that are rated 9, and all 40 held. That still allows about 7 in 100 of them to have a bad argument, and it does not test the orders.</li>
+<li><b>The life of a generator.</b> Press its name in the details. You see where it is born, what it becomes on each sphere and where it dies, and blue bars mark those spheres. Of 1,749 generators, 1,245 are followed the whole way.</li>
+<li><b>Weakest points.</b> Stems 52 to 61 on low spheres, where Claude’s own larger chart replaces Baer’s and some differentials are open, stems 62 to 70, which rest partly on an old table without proofs, and anything in a darker amber.</li>
 </ul>
 </section>
 <details id="gloss"><summary><h2>Glossary: names of generators</h2></summary><div class="wide">
-<p>The name <span class="k">\alpha_n</span> means the suspension of the first <span class="k">\alpha</span> to Sⁿ. A line <span class="k">\{a,b,c\}\ni x</span> says that x lies in that Toda bracket; “mod” lists what the bracket leaves free. A Hopf invariant H often fixes an element only up to suspensions. From stem 20 on, H is Claude’s work even where the element is published. Where no definition was found in the papers read here, the entry says so.</p>
+<p>The name <span class="k">\alpha_n</span> means the suspension of the first <span class="k">\alpha</span> to Sⁿ. A line <span class="k">\{a,b,c\}\ni x</span> says that x lies in that Toda bracket; “mod” lists what the bracket leaves free. A Hopf invariant H often fixes an element only up to suspensions. The definitions from stem 20 on were read from page images of Mimura–Toda, Mimura, Mimura–Mori–Oda, Oda 1979 and Miyauchi–Mukai 2017. For ρ₃,₁₄ in stem 31 and η₄,₃₀ in stem 32 only relations quoted in Miyauchi–Mukai 2017 were found.</p>
 <p><label>Find a name or stem&nbsp; <input id="gq" type="search" placeholder="kappa, zeta', 20" autocomplete="off"></label> <span id="gn" class="small" aria-live="polite"></span></p>
 <div class="gscroll"><table id="gt"><thead><tr><th>Name</th><th>Stem</th><th>Born on</th><th>Definition or defining property</th><th>Source</th></tr></thead><tbody></tbody></table></div>
 </div></details>
 <details><summary><h2>Glossary: words and operations</h2></summary><div class="txt"><dl>
 <dt>Stem</dt><dd>For πᵢ(Sʲ), the number i − j.</dd>
-<dt>2-part, 3-part, odd part</dt><dd>The summands of a finite group whose order is a power of 2, a power of 3, or odd. The named generators all belong to 2-parts.</dd>
+<dt>2-part, 3-part, odd part</dt><dd>The summands of a finite group whose order is a power of 2, a power of 3, or odd. Generators in the main list of a group belong to the 2-part. Those of the odd part have their own section.</dd>
 <dt>E or Σ, suspension</dt><dd>The map πᵢ(Sʲ) → πᵢ₊₁(Sʲ⁺¹). (Freudenthal 1938)</dd>
 <dt>Stable</dt><dd>From S^(k+2) on, the group in stem k no longer changes.</dd>
 <dt>H, Hopf invariant</dt><dd>At the prime 2, the map πᵢ(Sʲ) → πᵢ(S²ʲ⁻¹). An element is a suspension exactly when H is 0. (Toda 1962, Ch. II)</dd>
@@ -146,9 +156,22 @@ ul{padding-left:20px;margin:4px 0}li{margin:4px 0;overflow-wrap:anywhere}
 <dt>Ext, Coext</dt><dd>An extension of a map over a cone, and a lift of a map to a mapping cone. (Toda 1962, Ch. I)</dd>
 <dt>Born, dies</dt><dd>Born: the smallest sphere it suspends from. Dies: the first sphere where its suspension is 0.</dd>
 </dl></div></details>
+<details id="cvs"><summary><h2>Conventions: which element, sign or symbol is meant</h2></summary><div class="wide">
+<p>Some names in the literature leave a choice open, and some are used twice. This is what the page means by them. White is a published convention, violet comes from unpublished notes, amber is a choice made by Claude. A choice can’t be wrong, but it can differ from another author’s. The rating is for the statement about what the choice changes.</p>
+<div class="gscroll"><table class="lt" id="cvt"><thead><tr><th>Name</th><th>What is left open</th><th>Used here</th><th>What to watch for</th><th>Source</th></tr></thead><tbody></tbody></table></div><div id="cvn"></div>
+</div></details>
+<details id="reds"><summary><h2>The red marks: who disagrees, and who is likelier right</h2></summary><div class="wide">
+<p id="rdn"></p>
+<p><label>Find a stem, a paper or a word&nbsp; <input id="rq" type="search" placeholder="37, or Toda" autocomplete="off"></label> <span id="rn" class="small" aria-live="polite"></span></p>
+<div class="gscroll"><table class="lt" id="rdt"><thead><tr><th>Group</th><th>Source</th><th>It says</th><th>This page has</th><th>Likelier right</th><th>Why</th></tr></thead><tbody></tbody></table></div>
+</div></details>
+<details id="opq"><summary><h2>The open questions, and which groups wait for each</h2></summary><div class="wide">
+<p>The 2-parts still open in stems 52 to 61 wait for these questions, the most useful first. Most ask whether a differential in Claude’s chart is zero. A bracket of numbers is Baer’s label for a class. Differentials that are tied to each other by suspension, Hopf invariants or products count as one question. Everything here comes from a program by Claude that no person has checked (8.5 out of 10, because its bounds treat what survives and what is hit separately). Stems 62 to 70 are at the end: there the chart itself is the limit.</p>
+<div class="gscroll"><table class="lt" id="opt"><thead><tr><th>What isn’t known</th><th>Groups it touches</th><th>Ranges one answer narrows</th><th>Orders one answer fixes</th><th></th></tr></thead><tbody></tbody></table></div>
+</div></details>
 <details id="full"><summary><h2>Full notes: methods, sources and every stem</h2></summary><div class="inner">
 <details><summary><h2>What the page covers</h2></summary><div class="txt">
-<p>Groups: stems 0 to 61 on S² to S⁶³. Claude’s inference supplies the 2-parts on S¹⁰ to S²⁷ in stem 33, S³ to S²⁹ in stem 34, S² to S³³ in stem 35, S² to S³⁰ in stem 36, S² to S³² in stem 37, S² to S³⁶ in stem 38, S² to S³⁷ in stem 39, S² to S³⁵ in stems 40 and 41, S² to S³⁷ in stem 42, S² to S⁴¹ in stem 43, S² to S³⁸ in stem 44, S² to S⁴⁰ in stem 45, S² to S⁴⁴ in stem 46, S² to S⁴⁵ in stem 47, S² to S⁴³ in stems 48 and 49, S² to S⁴⁵ in stem 50, S² to S⁴⁹ in stem 51, and many of the 2-parts in stems 52 to 61. Up to stem 51 every group is filled in. The bounds on orders that Baer’s preprint prints stop at stem 50. For stems 51 to 61 Claude worked out the orders from the data files released with it. From stem 52 on, many 2-parts are open, and a grey cell with ⟨?⟩ means that no useful bound on the 2-part was found. The kernel, image and cokernel of every suspension map between these spheres: stems 0 to 61, or a range of orders where a group is open. Values of the suspension on generators: stems 20 to 32 on S² to S¹², and stem 33 on S² to S⁸, besides those in the generator tables through stem 19. Whitehead products of generators: total stem up to 32 at every prime, and 33 on S² to S⁹ at the prime 2. From 33 to 61 there are only products [ι, β] at odd primes. Hopf invariants of generators: stems up to 32, and 33 on S² to S⁹. Compositions of generators: total stem up to 32, and 33 when they land in S² to S⁹. P on generators, and where each generator is born and becomes 0 under suspension: stems up to 32. All of these are at the prime 2. Odd torsion is shown as a group, without named generators.</p>
+<p>Groups: stems 0 to 70 on S² to S⁷². Claude’s inference supplies the 2-parts on S¹⁰ to S²⁷ in stem 33, S³ to S²⁹ in stem 34, S² to S³³ in stem 35, S² to S³⁰ in stem 36, S² to S³² in stem 37, S² to S³⁶ in stem 38, S² to S³⁷ in stem 39, S² to S³⁵ in stems 40 and 41, S² to S³⁷ in stem 42, S² to S⁴¹ in stem 43, S² to S³⁸ in stem 44, S² to S⁴⁰ in stem 45, S² to S⁴⁴ in stem 46, S² to S⁴⁵ in stem 47, S² to S⁴³ in stems 48 and 49, S² to S⁴⁵ in stem 50, S² to S⁴⁹ in stem 51, and many of the 2-parts in stems 52 to 70. Up to stem 51 every group is filled in. The bounds on orders that Baer’s preprint prints stop at stem 50. For stems 51 to 61 Claude worked out the orders from the data files released with it. From stem 52 on, many 2-parts are open, and a grey cell with ⟨?⟩ means that no useful bound on the 2-part was found. The kernel, image and cokernel of every suspension map outside the stable range: stems 0 to 61, or a range of orders where a group is open. Values of the suspension on generators: stems 20 to 32 on S² to S¹², and stem 33 on S² to S⁸, besides those in the generator tables through stem 19. Whitehead products of generators: total stem up to 32 at every prime, and 33 on S² to S⁹ at the prime 2. From 33 to 61 there are only products [ι, β] at odd primes. Hopf invariants of generators: stems up to 32, and 33 on S² to S⁹. Compositions of generators: total stem up to 32, and 33 when they land in S² to S⁹. P on generators, and where each generator is born and becomes 0 under suspension: stems up to 32. All of these are at the prime 2. Generators of the odd torsion have names in stems 1 to 61. In stems 34 to 40 the 2-primary classes have names read from Baer’s chart, on S³ and up, with their products with η, ν and σ.</p>
 </div></details>
 <details><summary><h2>What the colours mean</h2></summary><div class="txt">
 <ul>
@@ -167,8 +190,16 @@ ul{padding-left:20px;margin:4px 0}li{margin:4px 0;overflow-wrap:anywhere}
 <p>At odd primes, products on odd spheres are all 0. On even spheres, 167 products of generators are nonzero of finite order in total stems up to 32, and the square [ι, ι] has infinite order. They are Claude’s inference from Serre’s splitting.</p>
 <p>In total stems 33 to 61 the page lists 562 more products [ι, β] of finite order at odd primes, by the same splitting and Toda’s 2003 tables. That list isn’t complete at the prime 3, so a missing product there isn’t claimed to be 0.</p>
 </div></details>
+<details><summary><h2>Names of odd torsion, and of classes in stems 34 to 40</h2></summary><div class="txt">
+<p>The page names 5,046 generators of odd torsion in stems 1 to 61 on S² to S⁶³, at the primes 3 to 31. Their orders match every group here. The names follow Toda, <i>Unstable 3-primary homotopy groups of spheres</i> (2003), and Toda’s papers on iterated suspensions. Claude matched them to the groups, and no person has checked that. They are rated 9, except 14 at 8.5. At the prime 5 this covers some unstable classes, and at the prime 3 one class on S⁹ in stem 56 that isn’t in Toda’s paper.</p>
+<p>α and β are the usual families, and the number in brackets is the sphere. A prime marks a class divided by p. The Roman letters are Toda’s invariants for unstable classes. Small letters a, b, b₂, e stand for Q<sup>m</sup> of α₁, β₁, β₂, ε, capitals for its companion with a bar, and strings for products (Toda 2003, 5.1.7, p. 44). P(y) is Toda’s boundary class. The notation x[H](n), for an unstable class on Sⁿ with Hopf invariant H, is this page’s own.</p>
+<p>In stems 41 to 61 there are names for 8,474 classes in 1,112 groups on S³ to S⁶³, read by Claude from the larger chart. Nearly all are rated 8 or 8.5 out of 10, and 93 are rated 7 or 7.5. The orders of the generators give exactly the group shown each time. Of the 5,668 generator names, 1,057 fix the element, up to odd multiples, and the others fix only its class in the chart. The sphere of birth is an upper bound, because a suspension can be hidden. In 217 published groups that were compared, it was right in 166 and never too low. Open groups, and groups with a summand ℤ, have no names here.</p>
+<p>In stems 34 to 40 there are names for 2,665 classes in 424 groups at the prime 2, read by Claude from the data files of Baer’s preprint and rated 8 or 8.5. A name such as <span class="k">[\nu^2]_n</span> means a class born on Sⁿ with Hopf invariant ν². It fixes the class only up to higher Adams filtration and suspensions from the sphere below. In 25 groups the chart misses a multiplication by 2 that hasn’t been located, and in 2 it differs from the group by one class.</p>
+<p>Of 6,812 products of these classes with η, ν and σ, 1,805 are exact, 1,149 are not 0 but known only up to higher filtration, and 3,858 are open. In a test on lower stems, 542 products read this way agreed with the table. In 158 of them the true image was larger than the chart shows, which is why an open product is never shown as 0.</p>
+</div></details>
 <details><summary><h2>Compositions, brackets and Samelson products</h2></summary><div class="txt">
-<p>From total stem 20 there are 31,343 products of two generators that land in a nonzero group at the prime 2: 22,682 are 0, 5,407 are nonzero, and 3,254 are known only up to other listed terms, most often with two possible values. Of these, 1,298 are white because the product is a named generator, passes through a zero group, or is printed in a paper read here, and 3,828 are violet because one relation in a preprint gives them. The rest were derived by a program, and no person has checked them. They are rated 8 to 9, and the details of a product give its rating.</p>
+<p>From total stem 20 there are 31,343 products of two generators that land in a nonzero group at the prime 2: 22,825 are 0, 5,482 are nonzero, and 3,036 are known only up to other listed terms, most often with two possible values. Of these, 5,103 are white because the product is a named generator, passes through a zero group, or follows from one relation printed in a paper. Only 17 are violet, because they need a relation known only from a preprint. On 31 December 2026 Claude traced the 315 entries that the products took from the preprint of Hirato et al.: 301 are printed in older papers, mostly Oda 1979, Mimura–Mori–Oda 1975 and Miyauchi–Mukai 2017, and Claude found proofs for nine more. A program matched 176 of them, and the others were compared with images of the printed pages. All products that are neither white nor violet were derived by a program or by an argument of Claude’s, and no person has checked them. They are rated 8 to 9, and the details of a product give its rating.</p>
+<p>For 441 of the products still open, the value depends only on which generator is called μ, ω, φ, δ or μ̄′, because the papers fix each of them only up to one other element. The table shows a value “by convention” for these, below the unconditional one, with five choices: <span class="k">\mu\kappa=4\nu\bar\kappa</span> (μ of Adams filtration 5, as in Strickland’s notes), <span class="k">\mu\omega=0</span>, <span class="k">\sigma\omega=\phi</span>, <span class="k">\eta\phi=\delta</span> and <span class="k">H(\bar\mu')=\bar\mu_5</span>. They are choices, not theorems, and the last four are Claude’s own. A sixth choice, of ω′ on S¹², follows Miyauchi and Mukai and decides two violet products. The values are rated 8, or 8.5 on S³² and above and for μ̄′, and the details name the choice each one uses.</p>
 <p>In the program’s own tests, different routes to a product never disagreed. With 206 printed relations left out, it found 156 of the 186 it could be compared with, and all 156 agreed. These tests share many relations with the table, so they don’t replace reading by a person. About 650 of the products rated 8 also use stable products that Claude settled without a citation, and about 530 rest on Toda brackets that Claude derived.</p>
 <p>Below the 2-primary products the page gives those at odd primes, up to a unit. At the prime 3 they cover odd spheres and the stable range through total stem 32, with three left open. At the prime 5 they reach total stem 38, and at larger primes 61. From the prime 5 on, the only products listed as nonzero are on S³ and S⁴. All of this is Claude’s inference.</p>
 <p>Each stable group in stems 1 to 32 has a table of Adams filtrations, e- and d-invariants and images in tmf, partly from sources and partly from Claude’s knowledge of the literature.</p>
@@ -176,18 +207,20 @@ ul{padding-left:20px;margin:4px 0}li{margin:4px 0;overflow-wrap:anywhere}
 <p>The details of a group list the Toda brackets that are printed in the papers read here and land in it, 167 in all. The symbol ∋ means that the bracket contains the element shown. They also list 5,042 brackets that Claude derived and that don’t contain 0, through total stem 33, and 89 stable fourfold brackets that don’t contain 0. The derived ones are rated 8 to 9. On S³ the details list the Samelson products that are not 0. On other spheres they show the correction D for composing with a map of degree k, where it is not 0. Hopf invariants and P from stem 20 on, Samelson products and D are Claude’s work. Some values of P are only fixed up to an odd multiple, and those show as “≡ x mod 2x”.</p>
 </div></details>
 <details><summary><h2>How the suspension maps were found</h2></summary><div class="txt">
-<p>For each group, the details show the suspension into it and out of it, with kernel and cokernel. The images, the odd parts and what a map rests on are folded below. There are 1,957 maps outside the stable range. For 1,734 of them the 2-parts of all three are determined. In 34 the orders are known but not every structure. In 189, all in stems 52 to 61, an open group blocks the answer, so only orders or ranges are shown.</p>
+<p>For each group, the details show the suspension into it and out of it, with kernel and cokernel. The images, the odd parts and what a map rests on are folded below. In stems 0 to 61 there are 1,957 maps outside the stable range. For 1,749 of them the 2-parts of all three are determined. In 39 the orders are known but not every structure. In 169, all in stems 52 to 61, an open group blocks the answer, so only orders or ranges are shown.</p>
 <p>All of it is Claude’s inference, checked by no person. The orders follow from the groups on this page by the exact EHP sequence. The structures come from published relations, exactness, a theorem of James and Baer’s chart. Because the maps take the groups here as given, a wrong group makes the maps next to it wrong too, and a map is never rated above the groups it joins.</p>
 <p>The odd parts come from Serre’s splitting for even spheres and Toda’s sequences for the double suspension. In 18 maps those leave a choice at the prime 3, and the details list it.</p>
 </div></details>
 <details><summary><h2>How the entries were made</h2></summary><div class="txt">
 <ul>
-<li>The 2-primary groups and generators are transcribed from Appendix B of Hirato et al., arXiv 2610.28447v4, which collects the published papers cited for each cell. The odd part through stem 19 is from tables of Toda's groups.</li>
+<li>The 2-primary groups and generators are transcribed from Appendix B of Hirato et al., arXiv 2610.28447v4, which collects the published papers cited for each cell. The odd part through stem 19 is from tables of Toda's groups. On 31 December 2026 Claude compared stems 0 to 19 with page images of Toda’s book: no group, generator, relation, Hopf invariant or value of P had to change, only some citations.</li>
 <li>For stems 20 to 32, the 5-part and higher come from Toda’s formula, and the 3-part from Theorem 11.1 of Toda’s “On iterated suspensions II”, with Serre’s splitting for even spheres. As printed, that theorem leaves out one ℤ/3 in two places, stem 30 on S⁵ and stem 32 on S³, which also affects S⁶ and S⁴. The table in Toda’s 2003 paper “Unstable 3-primary homotopy groups of spheres” has the missing factors, and it agrees with this page at every odd sphere from S³ to S³⁵ in stems 20 to 32.</li>
 <li>Up to total stem 19, compositions are worked out by a program from published relations (Ôguchi 1964 and the version of its table in Hirato et al., Toda, Mimura–Mori–Oda 1975, Oda 1985 and 1986, and Strickland's transcription of Toda). They were not copied from a table of products, and nobody has checked them by hand. They agree with 97 composition relations in Strickland’s transcription, some of which were also inputs. The relations used are listed with each answer.</li>
 <li>“≡ x mod y” means the published relations used here fix the answer only up to multiples of y. “Not determined” means these relations don't settle it, not that the answer is unknown.</li>
 <li>In the lists of generators, “born” is the smallest sphere whose homotopy the generator is suspended from, and a range means that isn’t settled. “Stable” is the value it takes on the spheres where the group is stable, or the first sphere on which its suspension is 0. Claude worked these out from the values of E and H. Of 1,799 generators in stems 1 to 32, counted on every sphere, the birth is exact for 1,625 and the end is settled for 1,606.</li>
 <li>By exactness, the cokernel of the suspension into a group is the image of H, and the kernel of the suspension out of it is the image of P.</li>
+<li>ζ₅ is a particular choice. Toda’s bracket and page 75 fix P(ζ₅) only up to two other elements. This page uses the ζ₅ of Strickland’s notes (Prop. 18), for which P(ζ₅) = ±η₂μ′ exactly.</li>
+<li>On 31 December 2026 Claude compared the typed-in published groups, relations, brackets and values of P and H with the printed papers and found no typing error. The groups up to stem 19 were compared with typed tables of Toda’s. Stem 32 was compared with Theorem 1.1 of Miyauchi–Mukai 2017 on all spheres, and stem 33 on S⁹ with its p. 361. All agree.</li>
 <li>Signs follow the sources, which don't always fix them. Whitehead products are given up to sign.</li>
 </ul>
 </div></details>
@@ -196,7 +229,7 @@ ul{padding-left:20px;margin:4px 0}li{margin:4px 0;overflow-wrap:anywhere}
 <p>In stems 52 to 61 every group that is shown also has one order left, by the same kinds of argument. A wrong order in one row can still carry over to later rows.</p>
 </div></details>
 <details><summary><h2>Stem 33</h2></summary><div class="txt">
-<p>The 2-parts on S² to S⁹ come from Oda 1979, Yang–Wu 2025 and Miyauchi–Mukai 2017. On S²⁸ to S³⁴ they follow from the stable group by Thomeier 1966, Satz 1.2. On S¹⁰ to S²⁷ they are Claude’s inference, from Baer’s computer calculation, the published groups in lower stems and some Toda bracket arguments. Mahowald’s 1967 table prints the same 2-parts on S¹³, S¹⁵, S¹⁷ to S¹⁹ and S²¹ to S²⁷, without detailed proofs, and different ones on S¹⁴ and S¹⁶. The 3-parts come from the table in Toda’s 2003 paper.</p>
+<p>The 2-parts on S² to S⁹ come from Oda 1979, Yang–Wu 2025 and Miyauchi–Mukai 2017. On S²⁸ to S³⁴ they follow from the stable group by Thomeier 1966, Satz 1.2. On S¹⁰ to S²⁷ they are Claude’s inference, from Baer’s computer calculation, the published groups in lower stems and some Toda bracket arguments. Mahowald’s 1967 table prints the same 2-parts on S¹³, S¹⁵, S¹⁷ to S¹⁹ and S²¹ to S²⁷, without detailed proofs, and different ones on S¹⁴ and S¹⁶. His Theorem C, however, contradicts that table on S²¹ to S²⁶, so those six groups have a red mark. The 3-parts come from the table in Toda’s 2003 paper.</p>
 </div></details>
 <details><summary><h2>Stem 34</h2></summary><div class="txt">
 <p>The 2-part on S² is that of S³ in stem 33, by the Hopf fibration. On S³⁰ to S³⁵ it follows from the stable group by Thomeier 1966, Satz 1.3. On S³ to S²⁹ it is Claude’s inference, from Baer’s computer calculation and the lower rows, including the inferred part of stem 33. Mahowald’s 1967 tables give the same 2-parts on S¹³ and S¹⁵ to S²⁷, without detailed proofs, and different ones on S¹⁴ and S²⁸. The 3-parts were read by eye from Toda’s 2003 table.</p>
@@ -245,17 +278,30 @@ ul{padding-left:20px;margin:4px 0}li{margin:4px 0;overflow-wrap:anywhere}
 <p>Adding the summand in Mahowald’s Table 4.1 to the stable group gives the groups here on S²³ to S⁵¹ except S³⁷. In 10 of these places the order shown was chosen because it is Mahowald’s, so there the agreement is not independent support.</p>
 </div></details>
 <details><summary><h2>Stems 52 to 61</h2></summary><div class="txt">
-<p>Of the 575 groups in these ten rows, 64 follow from the stable group by Thomeier 1966, Satz 1.1 to 1.8. For 325 the 2-part is Claude’s inference, for 68 only an order or a range of orders is shown, and for 118 no useful bound was found. These rows were worked out again on 30 December 2026 from the corrected orders in stems 33 to 51. Where one order is left but a hidden multiplication by 2 could change the structure, the 2-part is shown as open. For 28 of the inferred groups and many of the orders, the evidence is a test with the stable homotopy of stunted projective spaces. The inferred groups on high spheres rest on the data files released with Baer’s preprint, on exact sequences and on the rows above.</p>
-<p>Those data files stop at total degree 76, which cuts off more of each row as the stem grows. Below a certain sphere, S¹⁹ in stem 56 and S³⁴ in stem 61, the chart may be missing classes, so the lower spheres stay open. Every inferred group in these rows is now rated 8 or higher. The ones first read straight from the chart were checked again, and one of them, S²¹ in stem 54, was corrected on 30 December 2026.</p>
-<p>In stem 58 on S²⁵, a first reading of the chart gave a group of exponent 4. A check against v₁-periodic homotopy showed that there must be a ℤ/8, and the page then gave (ℤ/2)⁴ ⊕ ℤ/8. That was too small, because Baer’s chart stops just below two of the three classes of this ℤ/8. The order is 2⁹, and the structure is open.</p>
+<p>Of the 575 groups in these ten rows, 64 follow from the stable group by Thomeier 1966, Satz 1.1 to 1.8. For 349 the 2-part is Claude’s inference, for 22 the order is known but not the structure, and for 140 only a range of orders is shown. These rows were worked out again on 30 December 2026 from the corrected orders in stems 33 to 51. Where one order is left but a hidden multiplication by 2 could change the structure, the 2-part is shown as open. For 28 of the inferred groups and many of the orders, the evidence is a test with the stable homotopy of stunted projective spaces. The inferred groups on high spheres rest on the data files released with Baer’s preprint, on exact sequences and on the rows above.</p>
+<p>Those data files stop at total degree 76, which cuts off more of each row as the stem grows. On 31 December 2026 Claude computed the chart up to degree 98, which should contain every class in these rows (9 out of 10). That gave seven more groups, 19 more orders and a range for every group still open. They stay open because some differentials aren’t decided. Differentials longer than d₁₂ don’t matter for the orders found (9 out of 10). A further argument about hidden multiplications by 2 then settled 14 low groups in stems 54 to 57, rated 8 or 8.5, and a second program settled eleven more orders, rated 8 or 8.5. One inferred group in these rows is rated 7.5, because one hidden multiplication by 2 could not be excluded: S⁴⁴ in stem 61. The others are rated 8 or higher. The ones first read straight from the chart were checked again, and one of them, S²¹ in stem 54, was corrected on 30 December 2026. Six more were corrected on 31 December 2026, all with unchanged orders: S²⁰ in stem 53, S²⁴ in stem 57 and S⁴⁸ in stem 61, when written proofs showed that a multiplication by 2 had been read off a class that does not survive by itself. So were S¹⁶, S¹⁷ and S¹⁸ in stem 52, where a differential kills the double that the chart shows.</p>
+<p>Corrected on 31 December 2026: the orders on S⁹ to S¹² in stem 52 were twice too large, because a differential from stem 53 is missing from Baer’s last page. Four groups kept their order but gained a multiplication by 2 that the chart does not show: S¹⁸ in stem 43, S²⁶ in stem 51, and S³⁴ and S⁴⁵ in stem 59. Mahowald’s 1967 table has the old groups there, so they have a red mark.</p>
+<p>In stem 54 the structures on S²¹ to S⁵² were found with the rule that the image of J is a direct summand. Claude has since shown that rule for the other groups that name it. In this stem it is shown on every sphere from S²¹ to S⁵² except S²⁴, by a computation with stunted projective spaces (9 out of 10). The structure on S²⁴ is rated at most 8 for that reason, and some others at 8 for their own reasons. For 32 orders in stems 50 to 57, on S¹³ to S²⁸, a step about the map to stunted projective spaces is not fully proved. They are rated at most 8.5, and their notes say so.</p>
+<p>In stem 58 on S²⁵, a first reading of the chart gave a group of exponent 4. A check against v₁-periodic homotopy showed that there must be a ℤ/8, and the page then gave (ℤ/2)⁴ ⊕ ℤ/8. That was too small, because Baer’s chart stops just below two of the three classes of this ℤ/8. The order is 2⁹, and the group is now (ℤ/2)⁴ ⊕ ℤ/4 ⊕ ℤ/8.</p>
 <p>The 3-parts come from Tables 5.6 and 6.5 of Toda’s 2003 paper. Table 6.5 leaves out the image of J, which was added here. In stem 45 on S⁹, Table 5.6 leaves out a ℤ/3 that Theorem 5.3 of the same paper lists, so this page has ℤ/9 ⊕ ℤ/3. In stem 56 on S⁹, a calculation by Claude finds one more ℤ/3 than both the table and the theorem, so S⁹ and S¹⁰ have a red mark there.</p>
+</div></details>
+<details><summary><h2>Stems 62 to 70</h2></summary><div class="txt">
+<p>These rows are filled in from S⁴⁷ up in stem 62, one sphere later in each stem, and from S⁵⁵ up in stem 70. Of the 603 groups on S² up to the first stable sphere, 47 follow from the stable group of Isaksen, Wang and Xu, directly or by Thomeier 1966. For 115 the 2-part is Claude’s inference: 14 are rated 9, 31 are rated 8.5, 65 are rated 8 and five are rated 7.5. On the other 441 spheres the 2-part is open, because no calculation used here reaches them. The odd torsion is shown on every sphere.</p>
+<p>An inferred group is put together from the stable classes that already exist on that sphere and the unstable part, which is a stable homotopy group of a stunted projective space. Within six spheres of the diagonal, where the stem is at most six more than the sphere, periodicity gives the unstable part from the rows 16 and 32 stems lower. Beyond that it is taken from Mahowald’s Table 4.1, which has no detailed proofs. In most places the two parts are assumed to split, because they do 32 stems lower. That assumption is why most of these groups are rated 8. The five rated 7.5, S⁴⁸ and S⁴⁹ in stem 63, S⁴⁹ in stem 64, and S⁵⁰ and S⁵¹ in stem 65, also assume that ηθ₅, η²θ₅ or νθ₅ exists there, although θ₅ itself starts on S⁵⁴. If it does not, the order is smaller.</p>
+<p>In stems 62, 64, 65 and 69 some multiplications by 2 join the two parts, most of them through θ₅, the Kervaire class in stem 62. In stems 65 and 69 this is by analogy with θ₄ only. In stem 62 on S⁴⁷ to S⁵⁴ Mahowald’s table has a symbol that was not decoded here, so the order of the image of J there comes from the pattern in stems 30 and 46.</p>
+<p>Mahowald’s Table 4.3 leaves out stems 63 to 70, so it claims no whole group there. Table 4.1 prints a different unstable part on S⁵⁰ in stem 63, S⁵³ in stem 67, and S⁵⁶ and S⁶⁰ in stem 70. These have a red mark.</p>
 </div></details>
 <details><summary><h2>How far Mahowald’s Table 4.1 reaches</h2></summary><div class="txt">
 <p>For stems 41 to 61 this page adds the summand in Table 4.1 to the stable group and compares the result. Table 4.3 claims that sum only down to S²¹ in stem 41, S²⁸ in stem 45, S²⁹ in stem 46, S³⁰ in stem 47 and S³¹ in stem 48. In stems 52 to 61 the limit is S³² in stem 52, S³⁸ in stem 53, S³⁹ in stem 54, S³⁵ in stem 55, S³⁶ in stem 56, S³⁷ in stem 57 and S⁴⁴ in stem 61, with none marked in stems 58 to 60. These limits are read from a line drawn in the table. Its caption also says n ≥ 40, which is read here as a slip for the stem. If it means the sphere, the red marks on S³², S³⁶ and S³⁸ in stems 58 and 59 fall outside what Mahowald claims. On lower spheres the agreement shown here is only a comparison, not something Mahowald states.</p>
 </div></details>
 <details><summary><h2>Where each group first appeared</h2></summary><div class="txt">
-<p>The details of a group list the earliest papers found, including known mistakes. Every entry says whether the original was read or who credits it. Entries on amber still need checking. For stems 3 to 19, the lists rest mostly on what later papers credit. For stems 21 to 61, the 2-primary and 3-primary parts have separate entries, and the parts at primes 5 and up have none yet. A reference is listed only where it bears on the group, so a paper on the 3-primary part appears only if there is 3-torsion.</p>
+<p>The details of a group list the earliest papers found, including known mistakes. Every entry says whether the original was read or who credits it. Entries on amber still need checking. For stems 3 to 19, the lists rest mostly on what later papers credit. For stems 21 to 70, the 2-primary and 3-primary parts have separate entries, and the parts at primes 5 and up have none yet. A reference is listed only where it bears on the group, so a paper on the 3-primary part appears only if there is 3-torsion.</p>
 <p>These papers may contain earlier statements, but I haven’t been able to check which groups they settle, so they aren’t listed with any group. Low stems: H. Cartan and J.-P. Serre, and J.-P. Serre, C. R. Acad. Sci. Paris 234 and 236 (1952–53); H. Toda, J. Inst. Polytech. Osaka City Univ. 3 (1952), 43–82, and Kōdai Math. Sem. Rep. 4 (1952), 93–94. Stems 14 to 19: T. Yamanoshita, Japanese J. Math. 27 (1957), 1–53. Stable groups from stem 21: J. P. May, thesis, Princeton (1964); M. Mahowald and M. Tangora, Topology 6 (1967), 349–369; M. G. Barratt, M. Mahowald and M. Tangora, Topology 9 (1970), 309–316.</p>
+</div></details>
+<details><summary><h2>Image of J and the rest</h2></summary><div class="txt">
+<p>The switch above the table shows the whole group, only its image of J, or only the rest. The image-of-J part is the v₁-periodic part of the group: the classes seen by real K-theory, which repeat every 8 stems down a column. On high spheres it is Adams’s image of J together with the μ family. On lower spheres it also contains unstable classes of the same kind. At odd primes it is Toda’s α family. An infinite summand ℤ is shown with the rest, but belongs to neither part.</p>
+<p>At the prime 2 there are 4,970 groups in stems 1 to 70. In 2,666 the splitting follows from printed groups and theorems. Claude has shown it in 701 more, and in 240 there is no periodic part. In 760 it is only expected: the type of the group fits, but no argument was found. The other 603 groups are open. For 594 of them the periodic part is known, and a question mark stands for the rest.</p>
+<p>All the parts not marked as printed are Claude’s inference, rated 7 to 9, and no person has checked them. The splitting is of each group alone. It isn’t compatible with suspension or composition, and the rest depends on a choice of complement. The main sources are Mahowald 1982, Theorem 1.5 (<i>The image of J in the EHP sequence</i>, Ann. of Math. 116), and for odd primes Toda 2003, Theorems 4.2 and 4.3.</p>
 </div></details>
 <details><summary><h2>Composition is not bilinear</h2></summary><div class="txt">
 <p>α∘(β₁+β₂) = α∘β₁ + α∘β₂ always holds. On the other side, (α₁+α₂)∘β = α₁∘β + α₂∘β needs β to be a suspension, or the target to be S³ or S⁷. In general, 2-locally, <span class="k">(k\iota_n)\circ\alpha=k\alpha+\tbinom{k}{2}[\iota_n,\iota_n]\circ H(\alpha)</span>. So read the tables as products of generators, and take care with sums on the left.</p>
@@ -268,8 +314,8 @@ ul{padding-left:20px;margin:4px 0}li{margin:4px 0;overflow-wrap:anywhere}
 const $=s=>document.querySelector(s);
 const K=t=>{try{return katex.renderToString(t,{throwOnError:false})}catch(e){return `<code>${t.replace(/</g,'&lt;')}</code>`}};
 const SUP='⁰¹²³⁴⁵⁶⁷⁸⁹',sup=k=>String(k).replace(/\d/g,d=>SUP[d]);
-const grp={},comp={c:{},w:{}},rels={},sus={},susx={},brk={},stab={},pow={},jh={},four={},bcount={},oddc={},oddcAt={};let chow=null,cload=null,steps=[],whow=[],wodd={},woddAt={},src={},past={};
-let mode='s',sel=null,sel2=null,pair=null,focus=[1,2];
+const grp={},comp={c:{},w:{}},rels={},sus={},susx={},brk={},stab={},pow={},jh={},four={},bcount={},oddc={},oddcAt={};let chow=null,conv={},cload=null,steps=[],whow=[],wodd={},woddAt={},src={},past={};
+let part='',shade='',mode='s',sel=null,sel2=null,pair=null,focus=[1,2];
 const CLOSE='<button class="close" data-act="close">Close</button>';
 let Nmax=35,Smax=33;
 
@@ -278,7 +324,7 @@ function factors(g){
   const inf=g.two.filter(x=>x[1]===0).length;
   const by={2:g.two.map(x=>x[1]).filter(x=>x)};
   if(g.three)by[3]=[...g.three];
-  for(const q of g.five)(by[q]??=[]).push(q);
+  for(const q of g.five)(by[q%5===0?5:q]??=[]).push(q);
   const out=[];
   for(const p in by)by[p].sort((a,b)=>b-a).forEach((q,i)=>out[i]=(out[i]??1)*q);
   return {inf,out};
@@ -291,17 +337,65 @@ function short(g){
   c.forEach((k,q)=>t.push(q+(k>1?sup(k):'')));
   return t.join('+')||'0';
 }
+// a structure that no argument singles out: the order is the result, the structure is only expected
+const xs=g=>!!(g&&g.ar&&g.ar[2]===0&&!g.op);
+const lg2=g=>g.two.reduce((a,x)=>a+Math.log2(x[1]),0);
+const two_=g=>K(sum(g.two.map(x=>x[1])).replace(/\\mathbb Z(?!\/)/g,'\\mathbb Z_{(2)}'));
+const face=(g,x)=>x&&g.two.length?[short({...g,two:[],op:[lg2(g),lg2(g)]}),short({two:g.two,three:[],five:[]})]:[short(g)];
+const html=f=>f[1]?`${f[0]}<span class="xs">${f[1]} ?</span>`:f[0],say=f=>f[1]?`${f[0]}, structure only expected: ${f[1]}`:f[0];
 const cyc=(q,k)=>{const z=q?`\\mathbb Z/${q}`:'\\mathbb Z';return k>1?`(${z})^{${k}}`:z};
 function sum(qs){const c=new Map;qs.forEach(q=>c.set(q,(c.get(q)||0)+1));return [...c].map(([q,k])=>cyc(q,k)).join('\\oplus ')||'0'}
 const pi=(s,n)=>`\\pi_{${s+n}}(S^{${n}})`;
 
+// the image of J (w='j') or the rest (w='r') of a group, as a record that short() and factors() understand; null if not known
+function piece(g,w){
+  if(!g.js)return w==='j'?{two:[],three:[],five:[]}:g;
+  const t=g.js[w==='j'?0:1],o=g.jo?g.jo[w==='j'?0:1]:[];
+  if(!t||w==='j'&&g.js[2]===5)return null;
+  return {two:[...(w==='r'?g.two.filter(x=>x[1]===0):[]),...t.map(q=>['',q])],three:o.filter(q=>q%3===0),five:o.filter(q=>q%3)};
+}
+const whole=p=>{const {inf,out}=factors(p);return K((inf?'\\mathbb Z'+(out.length?'\\oplus ':''):'')+(out.length||!inf?sum(out):''))};
+function splitBox(g){
+  if(!g.js||!(g.two.length||g.three.length||g.five.length||g.js[0].length))return '';
+  const [j,r,c,q,note,gen]=g.js,J=piece(g,'j'),Q=piece(g,'r'),odd=g.jo&&g.jo[2];
+  const tail=(gen.length&&g.two[gen[0]]&&g.two[gen[0]][0]?` In the image of J: ${gen.map(i=>K(g.two[i][0])).join(', ')}.`:'')+(odd?' At an odd prime, a class on the last sphere of its family is counted with the rest, as Toda does (8.5 out of 10).':'');
+  const rate=`${q} out of 10`,head=c===0?'published':c===1||c===2?`shown by Claude, ${rate}`:c===3?`only expected, ${rate}`:c===4?`from formulas, ${rate}`:'';
+  const why=c===3?`The type of the 2-part fits, but the splitting isn’t shown. ${note}`:c===5?'The 2-part is open, and the stem is too close to the sphere for the formulas.':'',cl=c===0||c===5?'':sh(q);
+  return `<div class="split"><div><b>image of J</b><span class="${cl}">${J?whole(J):'not known'}</span></div><div><b>the rest</b><span class="${Q?cl:''}">${Q?whole(Q):'not known'}</span></div></div>`+(why||tail?`<details class="ops"><summary>Splitting ${head||'not known'}</summary><p>${why}${tail}</p></details>`:`<p class="small">Splitting ${head}</p>`);
+}
+const pl=(k,w)=>`${k} ${w}${k===1?'':'s'}`;
+function argBox(g){   // how many separate arguments stand behind an inferred group
+  if(!g.ar)return '';
+  const [m,O,c,T,U,gap,lng,S,o,og]=g.ar,L=(t,v)=>v.length?`<h3>${t}</h3><ul>${v.map(i=>`<li><b>${akeys[i][0]}.</b> ${akeys[i][1]}</li>`).join('')}</ul>`:'';
+  const st=c===null?'':` Structure: ${c?pl(c,'argument'):'assumed, no argument excludes the others'}${U.length?`${c?', ':'; '}unstable part confirmed by ${U.length} more`:''}.`;
+  const why=['','The splitting is assumed from the pattern 32 stems lower.','A hidden multiplication by 2 is not excluded by any argument found.','A hidden multiplication by 2 is not excluded by any argument found, but this is the only group that fits if the neighbouring groups are as shown.','The structure depends on which of two classes dies, and that is not proved.','One other structure is left: (ℤ/2)² ⊕ ℤ/8 ⊕ ℤ/16.'][gap];
+  return `<details class="ops"><summary>Order: ${o?`${pl(o,'calculation')}, ${pl(m,'method')}`:'no complete argument'}.${st}</summary>${og?`<p>${og}</p>`:''}${why?`<p>${why}</p>`:''}${L('For the order',O)}${lng?'<p>A second program gives the same order if no differential is longer than d₁₂. That is not counted.</p>':''}${L('For the structure',T)}${L('For the unstable part only',U)}${L('What they share',S)}<p class="small">A count is not a rating. Two calculations count as different methods only if they start from different data, and all of them use the published stable groups or differentials.</p></details>`;
+}
+let blk=[],waitI=null;
+const bsay=(i,t)=>`${blk[i][2]}${t?` <b>${t}</b>`:''}${blk[i][3].length>1&&blk[i][0]!=='chart limit'?` <button class="gl" data-wait="${i}" aria-pressed="${waitI===i}">Mark the ${blk[i][3].length} groups it touches</button>`:''}`;
+function whyBox(g){   // the undecided questions behind an open order
+  if(g.wn)return `<h3>Why it is open</h3><p>Claude’s second program leaves only the order 2${sup(g.wn)} (8.5 out of 10). The range stays until the other method has been run again.</p>`;
+  if(!g.wy||!blk.length)return '';
+  const W=g.wy,k=W.filter(x=>x[1]).length,li=v=>`<ul>${v.map(x=>`<li>${bsay(...x)}</li>`).join('')}</ul>`;
+  if(blk[W[0][0]][0]==='chart limit')return `<h3>Why it is open</h3><p>${blk[W[0][0]][2]}</p>`;
+  return `<h3>Why it is open</h3><p>${W.length===1?'One undecided question touches':`${W.length} undecided questions touch`} this order. ${k?`${k===W.length?(k===1?'Its answer':'Each answer'):k===1?'One answer':`${k} answers`} would narrow it alone.`:W.length===1?'Its answer would not be enough.':'No single answer would narrow it.'}</p>${li(W.slice(0,2))}${W.length>2?`<details class="ops"><summary>${W.length-2} more</summary>${li(W.slice(2))}</details>`:''}<p class="small">A bracket such as <code>[9 15 15 15]</code> is Baer’s label for a class in the chart, and d₂, d₃ and so on are differentials. From a program by Claude, 8.5 out of 10. <button class="gl" data-list="opq">All open questions</button></p>`;
+}
+function marks(){document.querySelectorAll('#grid td.wait').forEach(e=>e.classList.remove('wait'));document.querySelectorAll('[data-wait]').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.wait===waitI));if(waitI!==null)blk[waitI][3].forEach(([s,n])=>td(s,n)?.classList.add('wait'))}
+const cand=t=>K(t.split('+').map(x=>x.replace(/\(?Z\/(\d+)\)?(?:\^(\d+))?/,(m,q,k)=>cyc(+q,+k||1))).join('\\oplus '));
+function candBox(g){   // the structures still possible where only the order is known
+  if(!g.cd)return '';
+  const [L,all,q,ch,why]=g.cd,tag=i=>i===ch?' <span class="small">(what the chart shows)</span>':'';
+  const ul=`<ul>${L.map((x,i)=>`<li><span class="${sh(q)}">${cand(x)}</span>${tag(i)}</li>`).join('')}</ul>`,end=`<p class="small">${why} Claude’s inference: the true group is on this list, ${q} out of 10.</p>`;
+  return `<h3>${L.length===1?'One structure is left':`${L.length} structures are left`}</h3>`+(L.length>4?`<p>All of them contain ${cand(all)}.</p><details class="ops"><summary>Show the ${L.length} structures</summary>${ul}${end}</details>`:ul+end);
+}
 const sh=r=>'inf'+(r&&r<8.5?' low':r&&r<9?' mid':'');   // shade of Claude's inference by rating
 function cell(s,n){
   if(s<0)return `<td class="none">0</td>`;
   const g=grp[s+','+n];
   if(!g)return `<td class="none" aria-label="not covered">–</td>`;
-  const f=short(g);
-  return `<td class="${g.unk?'unk':g.op&&g.inf?'inf opn':g.inf?sh(g.inf[0]):g.op||g.pre?'pre':'pub'}${mode==='s'&&n===s+2?' edge':''}${g.con&&g.con[0]==='contested'?' con':''}" data-s="${s}" data-n="${n}" tabindex="-1" aria-label="pi ${s+n} of S ${n}: ${f}${g.inf&&g.inf[0]&&!g.op?', rated '+g.inf[0]:''}${g.con&&g.con[0]==='contested'?', contested':''}">${f}</td>`;
+  if(part){const p=piece(g,part),F=p?face(p,part==='r'&&xs(g)):['?'],t=F[0],c=g.js?g.js[2]:0,r=g.js?g.js[3]:0;return `<td class="${!p?'unk':c===0?(g.inf&&!g.op?sh(g.inf[0]):g.pre?'pre':'pub'):sh(r)}${t==='0'?' nil':''}${mode==='s'&&n===s+2?' edge':''}${g.con&&g.con[0]==='contested'?' con':''}" data-s="${s}" data-n="${n}" tabindex="-1" aria-label="pi ${s+n} of S ${n}, ${part==='j'?'image of J':'the rest'}: ${p?say(F):'not known'}">${html(F)}</td>`}
+  const f=face(g,xs(g)),A=shade&&g.ar,ct=A?(shade==='o'?g.ar[0]:g.ar[2]===null?null:g.ar[2]+1):0;
+  return `<td class="${A&&ct!==null?ct>2?'inf':ct===2?'inf mid':'inf low':g.unk?'unk':g.op&&g.inf?'inf opn':g.inf?sh(g.inf[0]):g.op||g.pre?'pre':'pub'}${mode==='s'&&n===s+2?' edge':''}${g.con&&g.con[0]==='contested'?' con':''}" data-s="${s}" data-n="${n}" tabindex="-1" aria-label="pi ${s+n} of S ${n}: ${say(f)}${A&&ct!==null?shade==='o'?', '+pl(ct,'method')+' for the order':', '+pl(ct-1,'argument')+' for the structure':g.inf&&g.inf[0]&&!g.op?', rated '+g.inf[0]:''}${g.con&&g.con[0]==='contested'?', contested':''}">${html(f)}</td>`;
 }
 function draw(){
   let h=`<thead><tr><th scope="col">${mode==='s'?'stem':'i'}</th>`;
@@ -314,11 +408,12 @@ function draw(){
     h+='</tr>';
   }
   $('#grid').innerHTML=h+'</tbody>';
-  mark();bars();
+  mark();bars();marks();
 }
+$('#shs').onchange=e=>{shade=e.target.value;const t={'':['9 or more','8.5','8 or less'],o:['3','2','1 or none'],t:['2 or more','1','none']}[shade];document.querySelectorAll('#shk>span').forEach((x,i)=>x.textContent=t[i]);const w=$('#wrap'),x=w.scrollLeft,y=w.scrollTop;draw();w.scrollLeft=x;w.scrollTop=y};
 const td=(s,n)=>$(`#grid td[data-s="${s}"][data-n="${n}"]`);
 const canC=(s,n)=>s<cmax(n)||n+','+s in oddcAt;const wmax=n=>n<=9?33:32,cmax=wmax,
-  need=()=>cload??=fetch('compositions.json').then(r=>{if(!r.ok)throw Error(r.status);return r.json()}).then(D=>{for(const [n,s,t,m] of D.c)comp.c[[n,s,t]]={x:1,m};chow=D.why}).catch(e=>{cload=null;throw e}),
+  need=()=>cload??=fetch('compositions.json').then(r=>{if(!r.ok)throw Error(r.status);return r.json()}).then(D=>{for(const [n,s,t,m] of D.c)comp.c[[n,s,t]]={x:1,m};chow=D.why;conv=D.conv}).catch(e=>{cload=null;throw e}),
   canW=(s,n)=>s+n-1<=wmax(n)||n+','+s in woddAt;
 function can(s,n){
   if(!pair||!sel)return false;
@@ -364,7 +459,7 @@ function lifeBox(s,n,i){
   else h+='<tr><td>then</td><td>open</td></tr>';
   return h+`</table><p class="small">${L.e===0?`It is stable from ${S(s+2)} on, so it never becomes 0. `:''}The blue bars in the grid show the spheres. Claude’s inference, rated 8.5 to 9.</p>`;
 }
-let gloss=[];
+let akeys=[],gloss=[],convs=[],cnot=[];
 // base name without its sphere, to match a generator with its glossary entry
 const stem0=(t,n)=>t.replace(/^\{(.*)\}$/,'$1').replace(/\^\*/,'^{*}').replace(new RegExp(`_\\{?(?:[34],)?${n}\\}?`),'').replace(/\s/g,'');
 const defs=e=>e[3].length?e[3].map(d=>`<div class="${d[2]}">${K(d[0])}</div>`).join(''):e[4]?`<div class="inf">${K('H=')} ${val(e[4])}</div><span class="small">no other definition found in the papers read here</span>`:'<span class="small">no definition found in the papers read here</span>';
@@ -379,6 +474,28 @@ function glossary(){
     $('#gn').textContent=`${c} of ${B.rows.length} names`};
   $('#gq').oninput=f;f();
   B.onclick=ev=>{const b=ev.target.closest('[data-go]');if(!b)return;const [s,n]=b.dataset.go.split(',').map(Number),t=td(s,n);if(!t)return;sel=sel2=pair=null;mark();choose(s,n);t.scrollIntoView({block:'center',inline:'center'});scrollTo({top:0})};
+}
+const T=t=>t.replace(/\$([^$]+)\$/g,(m,x)=>K(x));
+const setWait=i=>{waitI=waitI===i?null:i;marks()};
+function openQs(){
+  const B=$('#opt tbody');
+  B.innerHTML=blk.map((b,i)=>`<tr><td>${b[2]}</td><td class="nw">${b[3].length}</td><td class="nw">${b[4]||'none'}</td><td class="nw">${b[5]||'none'}</td><td><button class="gl" data-wait="${i}" aria-pressed="false">Mark in the table</button></td></tr>`).join('');
+  B.onclick=ev=>{const b=ev.target.closest('[data-wait]');if(!b)return;setWait(+b.dataset.wait);if(waitI!==null){const [s,n]=blk[waitI][3][0];td(s,n)?.scrollIntoView({block:'center',inline:'center'});scrollTo({top:0})}};
+}
+const jump=(s,n)=>{const t=td(s,n);if(!t)return;sel=sel2=pair=null;mark();choose(s,n);t.scrollIntoView({block:'center',inline:'center'});scrollTo({top:0})};
+const openList=(id,row)=>{const d=$('#'+id);d.open=true;const r=row&&$(row);document.querySelectorAll('.lt tr.at').forEach(x=>x.classList.remove('at'));if(r){if(id==='reds'&&r.hidden){$('#rq').value='';$('#rq').oninput()}r.classList.add('at')}d.scrollIntoView({block:'start'});r?.scrollIntoView({block:'center'})};
+const ours=(s,n)=>s===56?K(sum(grp[s+','+n].three)):{'18,7':'Both products are odd multiples of '+K('\\zeta_7\\sigma_{18}'),'16,6':K("\\zeta'")+' mod '+K("2\\zeta'")+', with a term '+K('\\eta_6\\bar\\varepsilon_7')+' left open','16,9':'0, with a term '+K('\\eta_9\\bar\\varepsilon_{10}')+' left open'}[s+','+n]??K(sum(grp[s+','+n].two.map(x=>x[1])));
+function lists(){
+  let i=0;
+  $('#cvt tbody').innerHTML=convs.map(([h,L])=>`<tr class="gh"><th colspan="5" scope="colgroup">${h}</th></tr>`+L.map(c=>`<tr id="cv${i++}"><td><button class="go" data-go="${c[1]},${c[2]}">${K(c[0])}</button></td><td>${T(c[3])}</td><td class="${c[7]==='pub'?'':c[7]}">${T(c[4])}</td><td>${T(c[5])}${c[8]?` <span class="small">${c[8]} out of 10</span>`:''}</td><td class="small">${T(c[6])}</td></tr>`).join('')).join('');
+  $('#cvn').innerHTML=cnot.map(t=>`<p>${T(t)}</p>`).join('');
+  const R=Object.values(grp).filter(g=>g.vd).sort((a,b)=>a.s-b.s||a.n-b.n),B=$('#rdt tbody');
+  const c=r=>R.filter(g=>g.vd[1]===r).length;
+  $('#rdn').textContent=`${R.length} groups carry a red mark. Claude’s verdict is for this page each time: ${c(9)} at 9 out of 10, ${c(8.5)} at 8.5 and ${c(8)} at 8. The rating is for the disputed point only, not for the whole group. No person has checked these verdicts, and Claude is judging its own work, so the marks stay until a published result decides. A flag ⚑ says what is shaky.`;
+  B.innerHTML=R.map(g=>`<tr id="rd${g.s}-${g.n}"><td class="nw"><button class="go" data-go="${g.s},${g.n}">${K(pi(g.s,g.n))}</button><br><span class="small">stem ${g.s}</span></td><td>${g.con[1]}</td><td>${g.con[2]}</td><td>${ours(g.s,g.n)}</td><td class="nw">${g.vd[0]}<br>${g.vd[1]} out of 10</td><td>${g.vd[2]}</td></tr>`).join('');
+  const f=()=>{const w=$('#rq').value.toLowerCase().trim().split(/\s+/).filter(Boolean);let k=0;for(const r of B.rows){const t=r.textContent.toLowerCase(),st=r.id.slice(2).split('-')[0],on=w.every(x=>/^\d+$/.test(x)?st===x:t.includes(x));r.hidden=!on;k+=on}$('#rn').textContent=`${k} of ${B.rows.length}`};
+  $('#rq').oninput=f;f();
+  for(const t of ['#cvt','#rdt'])$(t).onclick=ev=>{const b=ev.target.closest('[data-go]');if(b)jump(...b.dataset.go.split(',').map(Number))};
 }
 let shown=null,life=null;
 function follow(i){
@@ -411,9 +528,12 @@ function susText(s,n){
       if(e.w)why.push(`${f}: ${e.w.replace(/; uses/,' and uses')}.${e.b?` If those orders are smaller: ${e.b}.`:''}`);
       if(e.v&&w==='Out')h+=`<p>Values of E on the generators, rated ${e.vr} out of 10:</p><p class="${sh(e.vr)}">${e.v.map(x=>x.replace(' \\bmod ','\\ \\text{mod}\\ ').split(', ').map(K).join(', ')).join('<br>')}</p>`;
     });
+    const nx=L.filter(x=>xs(grp[s+','+x[3]])).map(x=>`S<sup>${x[3]}</sup>`);
+    if(nx.length)h+=`<p class="small">The structure on ${nx.join(' and ')} is only expected, and these maps take it as given.</p>`;
     if(why.length)h+=`<p class="small">${why.join('<br>')}</p>`;
     h+='</details></div>';
   }
+  if(!L.length&&s>61)h+='<p>The suspension maps into and out of this group have not been worked out.</p>';
   const gone=[n>2&&susx[s+','+(n-1)]?`from S<sup>${n-1}</sup>`:'',susx[s+','+n]?`to S<sup>${n+1}</sup>`:''].filter(x=>x);
   if(gone.length)h+=`<p>The kernel and cokernel of the map ${gone.join(' and the map ')} are withdrawn until they are worked out again, because a group at one end was corrected.</p>`;
   if(iso(n))h+=`<p>From here on ${K('E')} is an isomorphism.</p>`;
@@ -429,31 +549,39 @@ const val=v=>v?(v[1]?`${K('\\equiv '+v[0])} mod ${v[1].map(K).join(', ')}`:K(v[0
 function detail(s,n){
   shown=[s,n];life=null;bars();
   const g=grp[s+','+n],{inf,out}=factors(g),pinned=sel&&sel[0]===s&&sel[1]===n;
-  const all=[...Array(inf).fill(0),...out];
-  let h=CLOSE+`<h2>${K(pi(s,n)+(g.op||g.unk?'\\cong A'+(all.length?'\\oplus '+sum(all):''):'\\cong '+sum(all)))}</h2><p class="at">Stem ${s}, ${n>=s+2?'stable':n===s+1?'edge of the stable range':'unstable'}</p><div class="flow">`;
-  h+=g.unk?`<span class="tag unk">2-part not known</span><p>No useful bound on the 2-part was found. The odd part is known.</p>`:g.inf&&g.op?`<span class="tag inf opn">${g.uc?'2-part being corrected':'2-part open'}</span><p>The order of the 2-part is 2${sup(g.op[0])}${g.op[1]>g.op[0]?` to 2${sup(g.op[1])}`:''}. Claude worked this out from Baer’s preprint and exact sequences${g.inf[0]?`, and rates it ${g.inf[0]} out of 10`:g.op[0]===g.op[1]?', but has not rated this order yet':''}. No person has checked it.</p>`:g.inf?`<span class="tag ${sh(g.inf[0])}">2-part is Claude’s inference</span><p>Claude worked out this 2-part from Baer’s preprint and the groups in lower stems, and rates it ${g.inf[0]} out of 10. No person has checked it. ${{same:'Mahowald’s 1967 table prints the same group, without a detailed proof.',diff:'Mahowald’s 1967 table prints a different group, given below.',missing:'The entry for this sphere is missing from Mahowald’s 1967 table.',none:'Mahowald’s 1967 table does not cover this sphere, and no published source was found.'}[g.inf[1]]||''}</p>`:g.op?`<span class="tag pre">2-part open</span><p>Only the order of the 2-part is known here, from Baer’s preprint: 2${sup(g.op[0])}${g.op[1]>g.op[0]?` to 2${sup(g.op[1])}`:''}.</p>`:g.pre?`<span class="tag pre">2-part from a preprint</span>`:`<span class="tag pub">Full group published</span>`;
-  if(g.con)h+=g.con[0]==='contested'?`<div><span class="tag con">! Contested, not settled</span><p><b>Who disagrees:</b> ${g.con[1]}.<br><b>What it says:</b> ${g.con[2]}${g.con[3]?`<br>${g.con[3]}`:''} No later source found here decides it.${g.con[4]?`<br>${g.con[4]}`:''}</p></div>`:`<p class="small">A different entry, not marked as contested. ${g.con[1]}: ${g.con[2]} ${g.con[3]}${g.con[4]?' '+g.con[4]:''}</p>`;
+  const X=xs(g),all=X?factors({two:[],three:g.three,five:g.five}).out:[...Array(inf).fill(0),...out];
+  let h=CLOSE+`<h2>${K(pi(s,n)+(g.op||g.unk||X?'\\cong A'+(all.length?'\\oplus '+sum(all):''):'\\cong '+sum(all)))}</h2><p class="at">Stem ${s}, ${n>=s+2?'stable':n===s+1?'edge of the stable range':'unstable'}</p><div class="flow">`;
+  h+=g.unk?`<span class="tag unk">2-part not known</span><p>No useful bound on the 2-part was found. The odd part is known.</p>`:g.inf&&g.op?`<span class="tag inf opn">${g.uc?'2-part being corrected':'2-part open'}</span><p>The order of the 2-part is 2${sup(g.op[0])}${g.op[1]>g.op[0]?` to 2${sup(g.op[1])}`:''}. Claude worked this out from Baer’s preprint and exact sequences${g.inf[0]?`, and rates it ${g.inf[0]} out of 10`:g.op[0]===g.op[1]?', but has not rated this order yet':''}. No person has checked it.</p>`:X?`<span class="tag ${sh(g.inf[0])}">Order inferred, structure only expected</span><p>The 2-part, called A here, has order 2${sup(lg2(g))}. Claude worked the order out from ${s>61?'the stable group, Mahowald’s 1967 table':'Baer’s preprint'} and the groups in lower stems. The structure below is what Claude expects, but no argument found excludes every other group of that order. Rated ${g.inf[0]} out of 10 as a whole. No person has checked it. ${g.inf[1]==='same'?'Mahowald’s 1967 table prints the same structure, without a detailed proof.':g.inf[1]==='diff'?'Mahowald’s 1967 table prints a different group, given below.':''}</p>`:g.inf?`<span class="tag ${sh(g.inf[0])}">2-part is Claude’s inference</span><p>Claude worked out this 2-part from ${s>61?'the stable group, Mahowald’s 1967 table':'Baer’s preprint'} and the groups in lower stems, and rates it ${g.inf[0]} out of 10. No person has checked it. ${{same:'Mahowald’s 1967 table prints the same group, without a detailed proof.',diff:'Mahowald’s 1967 table prints a different group, given below.',missing:'The entry for this sphere is missing from Mahowald’s 1967 table.',none:'Mahowald’s 1967 table does not cover this sphere, and no published source was found.'}[g.inf[1]]||''}</p>`:g.op?`<span class="tag pre">2-part open</span><p>Only the order of the 2-part is known here, from Baer’s preprint: 2${sup(g.op[0])}${g.op[1]>g.op[0]?` to 2${sup(g.op[1])}`:''}.</p>`:g.pre?`<span class="tag pre">2-part from a preprint</span>`:`<span class="tag pub">Full group published</span>`;
+  if(g.con)h+=g.con[0]==='contested'?`<div><span class="tag con">! Contested, not settled</span><p><b>Who disagrees:</b> ${g.con[1]}.<br><b>What it says:</b> ${g.con[2]}<br><b>Likelier right:</b> ${g.vd[0].toLowerCase()}, ${g.vd[1]} out of 10. ${g.vd[2]}</p>${g.con[3]||g.con[4]?`<details class="ops"><summary>The evidence in detail</summary><p>${g.con[3]} No later source found here decides it.</p>${g.con[4]?`<p>${g.con[4]}</p>`:''}</details>`:''}<button class="gl" data-list="reds" data-row="#rd${g.s}-${g.n}">Compare all red marks</button></div>`:`<p class="small">A different entry, not marked as contested. ${g.con[1]}: ${g.con[2]} ${g.con[3]}${g.con[4]?' '+g.con[4]:''}</p>`;
+  h+=argBox(g);
   if(g.note)h+=`<p>${g.note}</p>`;
+  h+=candBox(g)+whyBox(g);
   if(g.fx)h+=`<p>The 3-part is from the table in Toda’s 2003 paper. Theorem 11.1 of Toda’s 1966 paper, as printed, leaves out one factor ℤ/3 here.</p>`;
   if(pinned&&(canC(s,n)||canW(s,n)))h+=`<div class="acts">${canC(s,n)?'<button data-act="c">Compose…</button>':''}${canW(s,n)?'<button data-act="w">Whitehead product…</button>':''}</div>`;
-  h+=`<table><tr><th>2-part</th><td>${g.unk?'not known':g.op?'open':K(sum(g.two.map(x=>x[1])).replace(/\\mathbb Z(?!\/)/g,'\\mathbb Z_{(2)}'))}</td></tr>`;
+  h+=`<table><tr><th>2-part</th><td>${g.unk?'not known':g.op?'open':X?`order 2${sup(lg2(g))}<br><span class="small">expected:</span> <i>${two_(g)}</i>`:two_(g)}</td></tr>`;
   if(!g.three.length&&!g.five.length)h+='<tr><th>odd part</th><td>0</td></tr></table>';
   else h+=`<tr><th>3-part</th><td>${K(sum(g.three))}</td></tr><tr><th>p ≥ 5</th><td>${K(sum(g.five))}</td></tr></table>`;
+  h+=splitBox(g);
+  if(X&&(g.js||g.bn))h+='<p class="small">The splitting, the named classes and the suspension maps of this group take the expected structure as given.</p>';
   if(g.two.length&&g.two[0][0]){
     const cols=[['b','born'],['E','E(x)'],['H','H(x)'],['st','stable']].filter(c=>g[c[0]]),
       cv=(c,i)=>{const b=g.b&&g.b[i];return c==='b'?(b?b[0].map(k=>'S'+sup(k)).join('–'):'open'):c==='st'&&b&&b[1]>0?`0 from S${sup(b[1])}`:g[c][i]?val(g[c][i]):'<span class="small">open</span>'};
     h+=`<h3>2-primary generators</h3><div class="scroll"><table class="gen"><tr><th>x</th><th>order</th>${cols.map(c=>`<th>${c[1]}</th>`).join('')}</tr>`;
     g.two.forEach((x,i)=>h+=`<tr><td>${g.L&&g.L[i]?`<button class="gl" data-life="${i}" aria-pressed="false">${K(x[0])}</button>`:K(x[0])}</td><td>${x[1]||'∞'}</td>${cols.map(c=>`<td class="inf">${cv(c[0],i)}</td>`).join('')}</tr>`);
     h+=`</table></div>${g.L?'<div id="life" aria-live="polite"></div>':''}`;
+    if(g.cv){const C=convs.flatMap(x=>x[1]);h+=g.cv.map(i=>`<p class="small">Which ${K(C[i][0])} is meant: ${T(C[i][4])} <button class="gl" data-list="cvs" data-row="#cv${i}">All conventions</button></p>`).join('')}
   }
   let PT='';
-  if(g.P&&g.two.length)PT=`<p class="small">${K(`P:\\pi_{${s+n+2}}(S^{${2*n+1}})\\to ${pi(s,n)}`)}. Its image is the kernel of E.</p><div class="scroll"><table><tr><th>y</th><th>P(y), up to sign</th></tr>${g.P.map(p=>`<tr><td>${K(p[0])}</td><td class="${sh(p[3])}">${Array.isArray(p[2])?p[2].map(K).join(' or '):val(p[1])+(p[2]?`<br><span class="small">${p[2].toLocaleString('en')} values left, counting signs</span>`:'')}</td></tr>`).join('')}</table></div>`;
+  if(g.P&&g.two.length)PT=`<p class="small">${K(`P:\\pi_{${s+n+2}}(S^{${2*n+1}})\\to ${pi(s,n)}`)}. Its image is the kernel of E.</p><div class="scroll"><table><tr><th>y</th><th>P(y), up to sign</th></tr>${g.P.map(p=>`<tr><td>${K(p[0])}</td><td class="${p[4]&&p[3]>=9.5?'pub':sh(p[3])}">${Array.isArray(p[2])?p[2].map(K).join(' or '):val(p[1])+(p[2]?`<br><span class="small">${p[2].toLocaleString('en')} values left, counting signs</span>`:'')}${p[4]?`<div class="small" style="white-space:normal;max-width:26ch">from ${p[4]}</div>`:''}</td></tr>`).join('')}</table></div>`;
   const ops=[],fold=(t,x)=>{ops.push([t,x]);return ''},B=brk[s+','+Math.min(n,34)]||[];
   if(g.deg)h+=fold('Composing with a degree map',`<p>${K('(k\\iota)\\circ x=kx+\\tbinom k2D(x)')}, where D is 0 on every generator not listed.</p><div class="scroll"><table><tr><th>x</th><th>D(x)</th></tr>${g.deg.map(x=>`<tr><td>${K(x[0])}</td><td class="inf">${val(x[1])}</td></tr>`).join('')}</table></div>`);
   if(g.sam)h+=fold('Samelson products on S³',`<p>The products of these generators with others that are not 0 at the prime 2, up to sign and total stem 33. ${g.sam.some(x=>x[4])?'“Mod” marks the ones that are only known up to another term.':''}</p><div class="scroll"><table><tr><th>β in stem</th><th>product</th><th>rating</th></tr>${g.sam.map(x=>`<tr><td>${x[0]}</td><td class="${sh(x[5])}">${K(`\\langle ${x[1]},${x[2]}\\rangle`)} ${x[4]?val([x[3],x[4]]):K('='+x[3])}</td><td>${x[5]}</td></tr>`).join('')}</table></div><p class="small">At the prime 3 the products that aren’t 0, through total stem 32, are ${K('\\langle\\iota,\\iota\\rangle=\\alpha_1')}, ${K('\\langle\\iota,\\alpha_r\\rangle=\\pm\\alpha_1\\alpha_r')} for r = 1, 2, 4, 5, 7, ${K('\\langle\\iota,\\alpha_1\\beta_1\\rangle')} and ${K('\\langle\\iota,\\alpha_1\\beta_1^2\\rangle')}, with their mirror images (8.5). At primes from 5 on they are all 0 (9.5).</p>`);
   if(B.length)fold(`${B.length} printed Toda bracket${B.length>1?'s':''}`,`<ul>${B.map(r=>`<li>${K(shiftSub(r.t,n>34?n-34:0))} <span class="small${r.q?' pre':''}">${r.src}</span></li>`).join('')}</ul>`);
   const bk=s+','+Math.min(n,34);
   if(bcount[bk])fold(`${bcount[bk]} derived Toda bracket${bcount[bk]>1?'s':''}`,`<div data-br="${bk}"><p>Loading…</p></div>`);
+  if(g.on)fold(`${g.on} generator${g.on>1?'s':''} of the odd torsion`,`<div data-nm="o"><p>Loading…</p></div>`);
+  if(g.bn)fold(`${g.bn} named classes at the prime 2`,`<div data-nm="g"><p>Loading…</p></div>`);
+  if(g.bp)fold('Products with η, ν and σ in stems 34 to 40',`<div data-nm="c"><p>Loading…</p></div>`);
   if(four[s]&&n>=s+2)fold(`${four[s].length} fourfold Toda bracket${four[s].length>1?'s':''} without 0`,`<p>Every element of the bracket is among the values shown, up to sign.</p><ul>${four[s].map(x=>`<li>${K(x[0])}: <span class="${x[3]?'':sh(x[2])}">${x[1].map(K).join(' or ')}</span> (${x[2]})</li>`).join('')}</ul>`);
   if(stab[s]&&n>=s+2)fold('Adams filtration, e-invariant and tmf',`<div class="scroll"><table class="gen stab"><tr><th>x</th><th>Adams name</th><th>filtration of x, 2x…</th><th>e or d</th><th>image in tmf</th><th>rating</th></tr>${stab[s].map(x=>`<tr><td>${K(x[0])}</td><td class="${sh(x[6])}">${K(x[1])}</td>${[2,3,4].map(i=>`<td class="${sh(x[6])}">${x[i]}</td>`).join('')}<td>${x[6]}</td></tr>`).join('')}</table></div>${stab[s].filter(x=>x[5]).map(x=>`<p class="small">${K(x[0])}: ${x[5]}.</p>`).join('')}`);
   if(pow[s]&&n>=s+2){
@@ -462,7 +590,7 @@ function detail(s,n){
   const J=jh[[s,n]];
   if(J){
     const tt=v=>v===null?'open':two2(v);
-    fold(`J-homomorphism from SO(${n}) at the prime 2`,`<p>${K(`J\\colon\\pi_{${s}}(SO(${n}))\\to ${pi(s,n)}`)}</p>${J.t[0]!==null?`<table><tr><th>kernel</th><th>image</th><th>cokernel</th><th>rating</th></tr><tr>${J.t.map(v=>`<td class="${sh(J.r)}">${tt(v)}</td>`).join('')}<td>${J.r}</td></tr></table>`:`<p>Not settled. ${J.nt} possibilities are left for the kernel and cokernel${J.o.length<J.nt?', among them':''}:</p><table><tr><th>kernel</th><th>cokernel</th></tr>${J.o.map(v=>`<tr>${v.map(x=>`<td class="inf">${tt(x)}</td>`).join('')}</tr>`).join('')}</table>`}${J.g.length?`<div class="scroll"><table class="gen stab"><tr><th>generator</th><th>order</th><th>J</th></tr>${J.g.map(x=>`<tr><td>${K(x[0])}</td><td>${x[1]||'∞'}</td><td class="inf">${typeof x[2]==='number'?`one of ${x[2]} values`:x[2].map(K).join(' or ')}</td></tr>`).join('')}</table></div>`:J.h?`<p class="small">Kernel generated by ${J.h}.</p>`:'<p class="small">The source has no 2-part.</p>'}${J.src?`<p class="small">Group and generators of the source: ${J.src}. Values on some generators are only fixed up to an odd factor.</p>`:''}${J.w===2?`<p class="small">This rests on ${K('\\nu_5\\sigma_8^2=2\\nu_5\\kappa_8')}, which isn’t 0 by an argument of Claude that no person has checked. Printed sources leave it as this value or 0.</p>`:''}${J.nn?`<p class="small">${JN[J.nn]()} The argument is Claude’s own.</p>`:''}${J.w===1?'<p class="small">Found from a random sample of the possible values, not from all of them.</p>':''}`)}
+    fold(`J-homomorphism from SO(${n}) at the prime 2`,`<p>${K(`J\\colon\\pi_{${s}}(SO(${n}))\\to ${pi(s,n)}`)}</p>${J.t[0]!==null?`<div class="scroll"><table><tr><th>kernel</th><th>image</th><th>cokernel</th><th>rating</th></tr><tr>${J.t.map(v=>`<td class="${sh(J.r)}">${tt(v)}</td>`).join('')}<td>${J.r}</td></tr></table></div>`:`<p>Not settled. ${J.nt} possibilities are left for the kernel and cokernel${J.o.length<J.nt?', among them':''}:</p><table><tr><th>kernel</th><th>cokernel</th></tr>${J.o.map(v=>`<tr>${v.map(x=>`<td class="inf">${tt(x)}</td>`).join('')}</tr>`).join('')}</table>`}${J.g.length?`<div class="scroll"><table class="gen stab"><tr><th>generator</th><th>order</th><th>J</th></tr>${J.g.map(x=>`<tr><td>${K(x[0])}</td><td>${x[1]||'∞'}</td><td class="inf">${typeof x[2]==='number'?`one of ${x[2]} values`:x[2].map(K).join(' or ')}</td></tr>`).join('')}</table></div>`:J.h?`<p class="small">Kernel generated by ${J.h}.</p>`:'<p class="small">The source has no 2-part.</p>'}${J.src?`<p class="small">Group and generators of the source: ${J.src}. Values on some generators are only fixed up to an odd factor.</p>`:''}${J.w===2?`<p class="small">This rests on ${K('\\nu_5\\sigma_8^2=2\\nu_5\\kappa_8')}, which isn’t 0 by an argument of Claude that no person has checked. Printed sources leave it as this value or 0.</p>`:''}${J.nn?`<p class="small">${JN[J.nn]()} The argument is Claude’s own.</p>`:''}${J.w===1?'<p class="small">Found from a random sample of the possible values, not from all of them.</p>':''}`)}
   if(PT&&s>19)fold('P on generators',PT);
   if(ops.length)h+=`<details class="ops"><summary>${ops.map((x,i)=>i?/^(P on|\d|Adams|Samelson|J-)/.test(x[0])?x[0]:x[0][0].toLowerCase()+x[0].slice(1):x[0]).join(', ')}</summary>${ops.map(x=>(ops.length>1?`<h3>${x[0]}</h3>`:'')+x[1]).join('')}</details>`;
   h+=susText(s,n);
@@ -473,7 +601,7 @@ function detail(s,n){
   const tors2=g.two.some(x=>x[1]);
   if(g.src.length)h+=`<h3>${s<=20?'Convenient reference':tors2||g.op?'Source of the 2-primary part':'Source showing there is no 2-torsion'}</h3><ul class="small">${g.src.map(k=>`<li>${src[k]||k}</li>`).join('')}</ul>`;
   const odd=[];
-  if(s>20&&g.three.length)odd.push(`p = 3: ${s>55?src.t03u:g.fx||s>=33?src.t03:src.t2}${n%2?'':', with Serre’s splitting for even spheres'}`);
+  if(s>20&&g.three.length)odd.push(`p = 3: ${s>61?src.t03v:s>55?src.t03u:g.fx||s>=33?src.t03:src.t2}${n%2?'':', with Serre’s splitting for even spheres'}`);
   if(s>20&&g.five.length)odd.push(s>=38&&g.five.some(q=>q%5===0)?'p ≥ 5: H. Toda, On iterated suspensions II, J. Math. Kyoto Univ. 5 (1966) 209–250, Theorem 11.1, for p = 5, and the formula in Composition Methods, Chapter XIII, for larger primes':'p ≥ 5: Toda’s formula in Composition Methods, Chapter XIII');
   if(odd.length)h+=`<h3>Source of the odd torsion</h3><ul class="small">${odd.map(x=>`<li>${x}</li>`).join('')}</ul>`;
   $('#panel').innerHTML=h+'</div>';
@@ -516,7 +644,7 @@ function product(){
   const lhs=w?`[\\alpha,\\beta]\\in ${pi(total,n)}`:`\\alpha\\circ\\beta\\in ${pi(total,n)}`;
   let h=CLOSE+`<h2>${K(lhs)}</h2><p class="at">${K(`\\alpha\\in ${pi(s,n)}`)}, ${K(`\\beta\\in ${pi(t,m)}`)}</p><div class="acts"><button data-act="again">Change β</button><button data-act="back">Back to α</button></div>`;
   const T=grp[total+','+n],rec=comp[w?'w':'c'][[n0,a,b]];
-  if(!T.op&&!T.unk)h+=`<p>${K(`${pi(total,n)}_{(2)}\\cong `+sum(T.two.map(x=>x[1])).replace(/\\mathbb Z(?!\/)/g,'\\mathbb Z_{(2)}'))}</p>`;
+  if(!T.op&&!T.unk&&!xs(T))h+=`<p>${K(`${pi(total,n)}_{(2)}\\cong `+sum(T.two.map(x=>x[1])).replace(/\\mathbb Z(?!\/)/g,'\\mathbb Z_{(2)}'))}</p>`;
   if(total>wmax(n))h+=`<p>At the prime 2, products in this total stem haven’t been worked out here.</p>`;
   else if(s===0&&!w)h+=`<p>Composing with a multiple of the identity: ${K('(k\\iota)\\circ\\beta=k\\beta+\\tbinom{k}{2}[\\iota,\\iota]\\circ H(\\beta)')}, 2-locally.</p>`;
   else if(!A.two.length||!B.two.length)h+=`<p>One of the two groups has no 2-part, so there is no 2-primary product.</p>`;
@@ -528,7 +656,7 @@ function product(){
     const M=swap?rec.m[0].map((_,j)=>rec.m.map(r=>r[j])):rec.m;
     h+=`<p class="small">Choose a product to see ${rec.x?'where it comes from and its rating':'the relations behind it'}.</p><div class="scroll"><table><tr><th>${w?'[α, β]':'α ∘ β'}</th>${B.two.map(y=>`<th>${K(y[0])}</th>`).join('')}</tr>`;
     M.forEach((r,i)=>{h+=`<tr><th>${K(A.two[i][0])}</th>`;
-      r.forEach((e,j)=>h+=`<td class="res"><button class="${e&&e[0]!==null?['pub','pre',sh(e[4])][e[3]]:''}" data-i="${i}" data-j="${j}" aria-pressed="false">${val(e&&e[0]!==null?(e[1].length?[shiftSub(e[0],k),e[1].map(x=>shiftSub(x,k))]:[shiftSub(e[0],k)]):null)}</button></td>`);h+='</tr>'});
+      r.forEach((e,j)=>h+=`<td class="res"><button class="${e&&e[0]!==null?['pub','pre',sh(e[4])][e[3]]:''}" data-i="${i}" data-j="${j}" aria-pressed="false">${val(e&&e[0]!==null?(e[1].length?[shiftSub(e[0],k),e[1].map(x=>shiftSub(x,k))]:[shiftSub(e[0],k)]):null)}${e&&e[5]?`<br><span class="small">by convention: ${K(shiftSub(e[5][0],k))}</span>`:''}</button></td>`);h+='</tr>'});
     h+='</table></div><div id="why"></div>';
     if(k)h+=`<p class="small">Stable range: computed on S${sup(n0)} and suspended.</p>`;
     if(w)h+=`<p class="small">These are 2-primary and up to sign, from ${K('[\\alpha,\\beta]=[\\iota_n,\\iota_n]\\circ E^{n-1}\\alpha\\circ E^{p-1}\\beta')}.</p>`;
@@ -543,7 +671,7 @@ function why(i,j){
   if(!e){box.innerHTML='<h3>Why</h3><p>α is a sum here and β is not a suspension, so the product does not split over the sum.</p>';return}
   if(e&&(pair==='c'&&product.x||e[2].length===2&&typeof e[2][0]==='string')){
     const o=product.x?chow[e[2]]:e[2];
-    box.innerHTML=`<h3>Where it comes from</h3><p>${o[0]}${o[1]?' '+K(o[1]):''}</p><p class="small">Rated ${e[4]} out of 10.${e[3]===2?' Claude’s inference, checked by no person.':''}</p>`;return;
+    box.innerHTML=`<h3>Where it comes from</h3><p>${o[0]}${o[1]?' '+K(o[1]):''}</p><p class="small">Rated ${e[4]} out of 10.${e[3]===2?' Claude’s inference, checked by no person.':''}</p>${e[5]?`<h3>With a choice of generators</h3><p>${e[5][1]==='any'?`The product is ${K(shiftSub(e[5][0],product.k))} under every choice of μ, ω, φ and δ that was tested.`:`If ${conv[e[5][1]].replace(/\$(.*?)\$/g,(_,x)=>K(x))}, the product is ${K(shiftSub(e[5][0],product.k))}. ${e[5][2]?`With the other choice it is ${K(shiftSub(e[5][2],product.k))}.`:''}`}</p><p class="small">${e[5][1]==='any'?'':'This is a convention, not a theorem. '}Rated ${e[5][3]} out of 10. Claude’s inference, checked by no person.</p>`:''}`;return;
   }
   if(e&&!Array.isArray(e[2])){
     const q=whow[e[2]],p='printed in a preprint: ',o=q.startsWith(p)?'Printed in a preprint: '+q.slice(p.length).replace(/, l\. (\d+)/g,', line $1 of its source file')+'.':q==='open'?'No value here: the relations and exact sequences used don’t settle this product.':q==='relations'?'Derived by a program from published values of P and relations between compositions.':q==='relations and exact sequence'?'Derived by a program from published values of P, relations between compositions and the exact sequence. It uses kernels of suspension maps that are Claude’s own work, so it would change if one of those is wrong.':q[0].toUpperCase()+q.slice(1)+'.';
@@ -574,7 +702,31 @@ $('#grid').addEventListener('keydown',e=>{
   const n=c[1]+d[1],s=c[0]+d[0]-(mode==='i'?d[1]:0),t=td(s,n);
   if(t){focus=[s,n];mark();t.focus();if(!sel)detail(s,n)}
 });
-let brk2=null;
+let brk2=null,nms=[];
+const S_=k=>'S'+sup(k);
+function namesBox(D,q,s,n){
+  const v=D[q][s+','+n]||D[q][s+',63'];
+  if(q==='o'){
+    const odd=v.some(x=>x[3]||x[4]),nt=[...new Set(v.filter(x=>x[6]).map(x=>x[6]===1?'A name marked * follows the pattern of the neighbouring classes. It is not in Toda’s paper.':x[6]===2?'For the class marked † Theorem 6.1 prints abb₂ as Hopf invariant. Claude reads ab²b₂, by Proposition 5.1.':`${K(x[2])} is ${K(x[6])}, up to a unit.`))];
+    return `<div class="scroll"><table class="gen"><tr><th>p</th><th>x</th><th>order</th>${odd?'<th>Hopf invariant at birth</th><th>dies as P of</th>':''}</tr>${v.map(x=>`<tr><td>${x[0]}</td><td class="${sh(x[5])}">${K(x[2])}${x[6]===1?'*':x[6]===2?'†':''}</td><td>${x[1]}</td>${odd?[3,4].map(i=>`<td>${x[i]?`${K(x[i][0])} on ${S_(x[i][1])}`:''}</td>`).join(''):''}</tr>`).join('')}</table></div>${nt.length?`<p class="small">${nt.join('<br>')}</p>`:''}<p class="small">Names from Toda’s papers, matched to the groups by Claude and rated ${[...new Set(v.map(x=>x[5]))].sort().join(' or ')}. The number in brackets is the sphere. The full notes explain the letters${v.some(x=>x[2].startsWith('x[')||x[2].includes('x['))?`. ${K('x[H](n)')} is this page’s own notation, not Toda’s`:''}.</p>`;
+  }
+  if(q==='g'){
+    const L=v[1],w=[...new Set(L.map(x=>x[9]).filter(i=>D.w[i]))];
+    return `<div class="scroll"><table class="gen"><tr><th>class</th><th>order</th><th>twice it</th><th>born on, or below</th><th>0 on, or later</th></tr>${L.map(x=>`<tr><td class="${sh(x[8])}">${K(x[0])}${x[1]?'<br><span class="small">a multiple of 2</span>':''}</td><td>${x[2]||'open'}</td><td>${x[3]?K(x[3]):x[2]===2?'0':'<span class="small">see below</span>'}</td><td>${x[4]?S_(x[4]):'open'}</td><td>${x[6]===0?'stable':x[6]>0?S_(x[6]+1)+(x[7]?`<br><span class="small">as P of ${K(x[7])}</span>`:''):'open'}</td></tr>`).join('')}</table></div>
+<p class="small">Multiplications by 2: ${how(D.w[v[0]])}</p>${s>40?`<p class="small">${fx(L)}</p>`:''}${w.length?`<p class="small">Rated below 8.5 where ${[...new Set(w.flatMap(i=>D.w[i].split('; ')))].map(x=>WHY9[x]).join('; ')}.</p>`:''}<p class="small">Read by Claude from ${s>40?'the larger chart':'the data files of Baer’s preprint'}, rated ${[...new Set(L.map(x=>x[8]))].sort().join(' or ')}. ${K('[H]_n')} is a class born on Sⁿ with Hopf invariant H. A name in braces is from the Adams spectral sequence. A typewriter label is Baer’s, where no name was found. Each name fixes a class only up to higher Adams filtration and suspensions from the sphere below.</p>`;
+  }
+  const b=['','\\eta','','\\nu','','','','\\sigma'];
+  return `<div class="scroll"><table class="gen"><tr><th>α</th><th>β</th><th>α∘β</th></tr>${v.map(x=>`<tr><td>${K(x[1])}</td><td>${K(b[x[0]])}</td><td${x[3]===2?'':' class="inf mid"'}>${x[3]===2?`<span class="small">open${x[2].length?`: 0, or of higher filtration (${x[2].map(K).join(', ')}${x[4]?` and ${x[4]} more`:''})`:''}</span>`:K(x[2])+(x[3]===1?'<br><span class="small">not 0, known up to higher filtration</span>':'')}</td></tr>`).join('')}</table></div><p class="small">Read by Claude from the data files of Baer’s preprint, rated 8.5. The names are those of the chart, so they differ from Toda’s names in the table above. Other products in these stems haven’t been worked out.</p>`;
+}
+const WHY9={'the element with P = this is not visible':'the chart doesn’t show what kills the class','may be born lower: the group one sphere below is open':'the group one sphere below is open, so the class may be born lower','birth hidden: the chart gives no Hopf invariant':'the chart gives no Hopf invariant','Baer\'s label stands in for a missing name':'a label stands in for a missing name','a class was left out of the chart because the order of the group or a hand argument requires it':'a class of the chart was left out, because the order of the group or an argument by hand requires it','its double is inferred, but the class it belongs to is not certain':'a double is inferred, but the class it belongs to isn’t certain'};
+const fx=L=>{const G=L.filter(x=>!x[1]),k=G.filter(x=>x[10]).length;return `${k===G.length?'Every name fixes':k?`${k} of the ${G.length} generator names fix`:'No generator name here fixes'} its element, up to odd multiples.${k<G.length?' The others fix only a class in the chart.':''}`};
+const how=t=>HOW[t]||'the chart hides some. '+t.replace(/^hidden doubling: /,'').split('; ').map(x=>HOW2[x]).filter(x=>x).join(' ');
+const HOW2={'stable hidden double (Isaksen-Wang-Xu)':'One is stable and was published by Isaksen, Wang and Xu.','argument in checks/brackets or the proof file of the stem':'An argument by Claude, with compositions and brackets, locates it.','argument in the proof file of the stem':'An argument by Claude locates it.','argument in checks/brackets':'An argument by Claude, with compositions and brackets, finds it.','the double is certain there, the lead of its source is not':'Which class it doubles isn’t certain.','only place that gives the group':'Only one place gives the group.','fixed by the neighbouring spheres':'The neighbouring spheres fix it.','double of the bracket {[i,i], 2, theta} (checks/brackets)':'It is the double of a bracket {[ι, ι], 2, θ}.','double of the Hopf invariant':'It comes from a double of the Hopf invariant.','from S^3, a direct summand':'It comes from S³, which gives a direct summand.','from S^7, a direct summand':'It comes from S⁷, which gives a direct summand.'};
+const HOW={'all doublings visible in the chart':'all are visible in the chart.','hidden doubling 2{g^2} = {h_1u} (stable, Isaksen-Wang-Xu)':'the chart hides one, 2{g²} = {h₁u}, which Isaksen, Wang and Xu found stably.','1 hidden doubling(s) needed, not located':'the group needs one that the chart doesn’t show, and it hasn’t been located. So an order here may be too small.','2 hidden doubling(s) needed, not located':'the group needs two that the chart doesn’t show, and they haven’t been located. So an order here may be too small.','hidden doubling fixed by the group and the chart':'one is hidden in the chart, and the group forces it.','chart has a class more or fewer than the group; doublings not assigned':'the chart and the group differ by one class, so they aren’t assigned.'};
+$('#panel').addEventListener('toggle',e=>{ // names from names.json, loaded when a section is first opened
+  if(!e.target.open||!e.target.querySelectorAll)return;const [s,n]=shown;for(const d of e.target.querySelectorAll('[data-nm]')){if(d.dataset.ok)continue;
+  (nms[s>40&&d.dataset.nm==='g'?1:0]??=fetch(s>40&&d.dataset.nm==='g'?'names2.json':'names.json').then(r=>{if(!r.ok)throw Error(r.status);return r.json()}).catch(x=>{nms=[];throw x})).then(D=>{d.dataset.ok=1;d.innerHTML=namesBox(D,d.dataset.nm,s,n)},()=>{d.innerHTML='<p>The names did not load. Close this section and open it again to retry.</p>'});}
+},true);
 $('#panel').addEventListener('toggle',e=>{ // the derived brackets are loaded when their section is first opened
   const d=e.target.open&&e.target.querySelector&&e.target.querySelector('[data-br]');if(!d||d.dataset.ok)return;
   (brk2??=fetch('brackets.json').then(r=>{if(!r.ok)throw Error(r.status);return r.json()}).catch(x=>{brk2=null;throw x})).then(D=>{
@@ -584,6 +736,8 @@ $('#panel').addEventListener('toggle',e=>{ // the derived brackets are loaded wh
 },true);
 $('#panel').addEventListener('click',e=>{
   const b=e.target.closest('button');if(!b)return;
+  if(b.dataset.wait){setWait(+b.dataset.wait);return}
+  if(b.dataset.list){openList(b.dataset.list,b.dataset.row);return}
   if(b.dataset.life){follow(+b.dataset.life);return}
   if(b.dataset.i){why(+b.dataset.i,+b.dataset.j);return}
   const a=b.dataset.act;
@@ -593,6 +747,7 @@ $('#panel').addEventListener('click',e=>{
   if(a==='back'){pair=null;sel2=null;mark();detail(...sel)}
 });
 const setMode=m=>{mode=m;$('#mS').setAttribute('aria-pressed',m==='s');$('#mI').setAttribute('aria-pressed',m==='i');draw();const t=sel||focus;td(...t)?.scrollIntoView({block:'nearest',inline:'nearest'})};
+document.querySelectorAll('[data-part]').forEach(b=>b.onclick=()=>{part=b.dataset.part;const q=$('#shs');if(part&&shade){q.value='';q.onchange({target:q})}q.disabled=!!part;document.querySelectorAll('[data-part]').forEach(x=>x.setAttribute('aria-pressed',x===b));const w=$('#wrap'),x=w.scrollLeft,y=w.scrollTop;draw();w.scrollLeft=x;w.scrollTop=y});
 $('#mS').onclick=()=>setMode('s');$('#mI').onclick=()=>setMode('i');
 document.querySelectorAll('.k').forEach(e=>e.innerHTML=K(e.textContent));
 
@@ -604,12 +759,12 @@ fetch('data.json').then(r=>{if(!r.ok)throw Error(r.status);return r.json()}).the
     else if(r.k==='sus')sus[r.s+','+r.n]=r;else if(r.k==='susx')susx[r.s+','+r.n]=1;
     else if(r.k==='st')stab[r.s]=r.v;else if(r.k==='f4')four[r.s]=r.v;else if(r.k==='bc')Object.assign(bcount,r.v);else if(r.k==='pw')pow[r.s]=r.v;else if(r.k==='j')jh[[r.s,r.n]]=r;else if(r.k==='co'){oddc[[r.n,r.s,r.t]]=r.v;oddcAt[r.n+','+r.s]=1}
     else if(r.k==='b')(brk[r.s+','+r.n]??=[]).push(r);
-    else if(r.k==='whow')whow=r.v;else if(r.k==='gl')gloss=r.v;
+    else if(r.k==='whow')whow=r.v;else if(r.k==='cv'){convs=r.v;cnot=r.not}else if(r.k==='gl')gloss=r.v;else if(r.k==='ak')akeys=r.v;else if(r.k==='bk')blk=r.v;
     else if(r.k==='wo'){wodd[[r.n,r.s,r.t]]=r.v;woddAt[r.n+','+r.s]=woddAt[r.n+','+r.t]=1}
     else if(r.k==='steps')steps=r.v;else if(r.k==='src')src=r.v;else if(r.k==='hist')past=r.v;
   }
   for(const k in grp){const g=grp[k];Smax=Math.max(Smax,g.s);Nmax=Math.max(Nmax,g.n)}
-  draw();detail(7,8);glossary();
+  draw();detail(7,8);glossary();lists();openQs();
 }).catch(e=>{$('#grid').innerHTML='<tbody><tr><td class="none">The table data did not load. Reload the page to try again.</td></tr></tbody>'});
 }
 </script>
